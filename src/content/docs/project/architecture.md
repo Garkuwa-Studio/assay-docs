@@ -91,7 +91,7 @@ flowchart LR
   collateral has no on-chain signal for "the issuer stopped reporting" or
   "reserves fell below supply." Oracles provide price or NAV, which can stay
   flat while backing disappears.
-- **The result:** about $4B of RWAs on Stellar, about $2M usable as
+- **The result:** about $6B of RWAs on Stellar, about $2M usable as
   collateral. Risk teams can't approve what they can't monitor.
 
 ---

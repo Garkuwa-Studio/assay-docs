@@ -1,0 +1,81 @@
+---
+// The docs home, from Figma. Any other page with a hero (404) keeps Starlight's.
+import Default from "@astrojs/starlight/components/Hero.astro";
+import Search from "@astrojs/starlight/components/Search.astro";
+import { BOARD, isHome } from "../lib/nav";
+const { entry } = Astro.locals.starlightRoute;
+---
+
+{isHome(entry.id) ? (
+  <div class="home-hero">
+    <p class="eyebrow">Assay docs · by Garkuwa Labs</p>
+    <h1 id="_top" data-page-title class="chrome-text">
+      {entry.data.title}
+    </h1>
+    <p class="tagline" set:html={entry.data.hero?.tagline} />
+    <div class="actions">
+      <a class="btn btn--primary btn--sm" href="/understand/what-is-assay/">
+        Understand Assay
+      </a>
+      <a class="btn btn--sm" href="/build/quickstart/">
+        Build with Assay
+      </a>
+      <a class="btn btn--sm btn--quiet" href={BOARD}>
+        Open the board
+        <span class="icon-external" aria-hidden="true" />
+      </a>
+    </div>
+    <div class="search">
+      <Search />
+    </div>
+  </div>
+) : (
+  <Default />
+)}
+
+<style>
+  .home-hero {
+    display: grid;
+    justify-items: center;
+    gap: var(--gap-26);
+    padding-block: clamp(var(--space-12), 7.6vw, 110px) var(--gap-80);
+    text-align: center;
+  }
+  .home-hero > * {
+    margin: 0;
+  }
+  h1 {
+    font: var(--type-docs-title);
+    letter-spacing: var(--track-h1);
+  }
+  .tagline {
+    max-width: var(--docs-tagline-width);
+    font: var(--type-lead-lg);
+    color: var(--text-soft);
+    text-wrap: balance;
+  }
+  .tagline :global(.nowrap) {
+    white-space: nowrap;
+  }
+  .tagline :global(strong) {
+    font-weight: 500;
+    color: var(--accent-bright);
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-3);
+    padding-top: var(--gap-6);
+  }
+  .search {
+    width: min(100%, var(--docs-search-wide));
+    padding-top: var(--gap-22);
+  }
+  /* The hint is decoration: the button's name stays "Search the docs". */
+  @media (min-width: 50rem) {
+    .search :global(button[data-open-modal] > span)::after {
+      content: ": is_healthy, attestor, stellar.toml…";
+    }
+  }
+</style>

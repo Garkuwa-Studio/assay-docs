@@ -23,13 +23,14 @@
     "pdf": "node scripts/pdf.mjs",
     "lighthouse": "lhci autorun",
     "check-dist": "node scripts/check-dist.mjs",
-    "og": "\"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome\" --headless=new --hide-scrollbars --virtual-time-budget=3000 --window-size=1200,630 --screenshot=public/og.png \"file://$PWD/og/og.html\""
+    "check-tokens": "node scripts/check-tokens.mjs",
+    "og": "\"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome\" --headless=new --allow-file-access-from-files --hide-scrollbars --virtual-time-budget=3000 --window-size=1200,630 --screenshot=public/og.png \"file://$PWD/og/og.html\""
   },
   "dependencies": {
     "@astrojs/starlight": "0.42.4",
-    "@fontsource-variable/besley": "5.3.0",
-    "@fontsource-variable/public-sans": "5.3.0",
-    "@fontsource/ibm-plex-mono": "5.3.0",
+    "@fontsource-variable/fraunces": "5.3.0",
+    "@fontsource-variable/inter-tight": "5.3.0",
+    "@fontsource-variable/jetbrains-mono": "5.3.0",
     "astro": "7.3.8"
   },
   "devDependencies": {

@@ -1,90 +1,653 @@
-/* Assay identity on Starlight: the board's palette (a public weights-and-
-   measures office) and type. Brass is for rules and graphics only, never
-   text. No colour implies a judgment about an issuer. */
+/* Assay's design tokens mapped onto Starlight's variables. Brand values live
+   in tokens.css; nothing here may be a literal colour or typeface. No colour
+   implies a judgment, so callouts and tags are neutral. */
 
-:root {
-  --sl-font: "Public Sans Variable", "Public Sans", system-ui, sans-serif;
-  --sl-font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
-  --assay-serif: "Besley Variable", "Besley", Georgia, serif;
-  --assay-brass: #c8994a;
-
-  /* Dark: touchstone. */
-  --sl-color-white: #f1ece1;
-  --sl-color-gray-1: #e9e4d8;
-  --sl-color-gray-2: #cfc9bc;
-  --sl-color-gray-3: #a9a49a;
-  --sl-color-gray-4: #6f6b63;
-  --sl-color-gray-5: #3a4247;
-  --sl-color-gray-6: #1c2125;
-  --sl-color-black: #15191c;
-
-  --sl-color-accent-low: #1f3a35;
-  --sl-color-accent: #86b9ae;
-  --sl-color-accent-high: #c4e0d9;
-
-  --sl-color-blue-low: #1f3a35;
-  --sl-color-blue: #86b9ae;
-  --sl-color-blue-high: #c4e0d9;
-  --sl-color-green-low: #1f3a35;
-  --sl-color-green: #86b9ae;
-  --sl-color-green-high: #c4e0d9;
-  --sl-color-orange-low: #3d2f18;
-  --sl-color-orange: #c8994a;
-  --sl-color-orange-high: #ecd3a6;
-  --sl-color-purple-low: #2b2f3a;
-  --sl-color-purple: #a9a49a;
-  --sl-color-purple-high: #e9e4d8;
-  --sl-color-red-low: #3d221d;
-  --sl-color-red: #d08a7c;
-  --sl-color-red-high: #f0cfc7;
-}
-
+:root,
 :root[data-theme="light"] {
-  /* Light: ledger paper. */
-  --assay-brass: #a8792b;
-  --sl-color-white: #1c1f24;
-  --sl-color-gray-1: #2b2f35;
-  --sl-color-gray-2: #3d4248;
-  --sl-color-gray-3: #4e535a;
-  --sl-color-gray-4: #7a766d;
-  --sl-color-gray-5: #c9c3b6;
-  --sl-color-gray-6: #ebe6db;
-  --sl-color-gray-7: #efebe2;
-  --sl-color-black: #f4f1ea;
+  --sl-font: var(--font-sans);
+  --sl-font-mono: var(--font-mono);
+  --sl-line-height: 1.6;
+  --sl-content-width: var(--docs-text-width);
+  --sl-sidebar-width: var(--docs-menu-width);
+  --sl-content-gap-y: var(--gap-14);
 
-  --sl-color-accent-low: #d7e6e1;
-  --sl-color-accent: #3f6f66;
-  --sl-color-accent-high: #2c524b;
+  /* Starlight's greys run from text to background in both themes. */
+  --sl-color-white: var(--text);
+  --sl-color-gray-1: var(--text);
+  --sl-color-gray-2: var(--text-muted);
+  --sl-color-gray-3: var(--text-subtle);
+  --sl-color-gray-4: var(--text-subtle);
+  --sl-color-gray-5: var(--line-strong);
+  /* Opaque twin of surface-raised (text at 7% on bg): Starlight puts menus and search on it. */
+  --sl-color-gray-6: color-mix(in srgb, var(--text) 7%, var(--bg));
+  --sl-color-gray-7: var(--sl-color-gray-6);
+  --sl-color-black: var(--bg);
 
-  --sl-color-blue-low: #dde9e5;
-  --sl-color-blue: #3f6f66;
-  --sl-color-blue-high: #2c524b;
-  --sl-color-green-low: #dde9e5;
-  --sl-color-green: #3f6f66;
-  --sl-color-green-high: #2c524b;
-  --sl-color-orange-low: #f1e4cb;
-  --sl-color-orange: #a8792b;
-  --sl-color-orange-high: #6b4a14;
-  --sl-color-purple-low: #ebe6db;
-  --sl-color-purple: #4e535a;
-  --sl-color-purple-high: #1c1f24;
-  --sl-color-red-low: #f3dfda;
-  --sl-color-red: #9c4636;
-  --sl-color-red-high: #6e2c20;
+  --sl-color-text-accent: var(--accent-text);
+  --sl-color-text-invert: var(--bg);
+  --sl-color-bg-nav: color-mix(in srgb, var(--bg) 86%, transparent);
+  --sl-color-bg-sidebar: var(--bg);
+  --sl-color-bg-inline-code: transparent;
+  --sl-color-bg-accent: var(--accent-text);
+  --sl-color-hairline-light: var(--line);
+  --sl-color-hairline: var(--line);
+  --sl-color-hairline-shade: var(--line);
+
+  --sl-color-accent-low: var(--surface-raised);
+  --sl-color-accent: var(--accent);
+  --sl-color-accent-high: var(--accent-text);
+  --sl-color-blue-low: var(--surface-raised);
+  --sl-color-blue: var(--line-strong);
+  --sl-color-blue-high: var(--text);
+  --sl-color-green-low: var(--surface-raised);
+  --sl-color-green: var(--line-strong);
+  --sl-color-green-high: var(--text);
+  --sl-color-orange-low: var(--surface-raised);
+  --sl-color-orange: var(--line-strong);
+  --sl-color-orange-high: var(--text);
+  --sl-color-purple-low: var(--surface-raised);
+  --sl-color-purple: var(--line-strong);
+  --sl-color-purple-high: var(--text);
+  --sl-color-red-low: var(--surface-raised);
+  --sl-color-red: var(--line-strong);
+  --sl-color-red-high: var(--text);
 }
 
-/* Headings in the board's serif. */
-.sl-markdown-content :is(h1, h2, h3, h4),
-h1#_top,
+/* Page frame: header, side menu, text, "On this page". */
+@media (min-width: 50rem) {
+  :root {
+    --sl-nav-height: var(--docs-bar-height);
+    --sl-nav-pad-x: var(--space-8);
+    --sl-nav-pad-y: 0px;
+  }
+}
+.page > .header {
+  -webkit-backdrop-filter: blur(28px);
+  backdrop-filter: blur(28px);
+}
+html:not([data-has-sidebar]) .page {
+  --sl-content-width: var(--page-width);
+}
+@media (min-width: 50rem) {
+  html[data-has-hero]:not([data-has-sidebar]) {
+    --sl-nav-height: var(--docs-home-bar-height);
+  }
+}
+.main-frame:has(.home-hero) {
+  background-image: var(--wash-docs);
+  background-position: 0 var(--sl-nav-height);
+  background-size: 100% 594px;
+  background-repeat: no-repeat;
+}
+.content-panel {
+  padding-block: 0;
+}
+.content-panel:first-child:not(:last-child) {
+  padding-top: var(--space-12);
+}
+.content-panel:last-child {
+  padding-bottom: var(--gap-72);
+}
+html:not([data-has-sidebar]) .content-panel:last-child {
+  padding-bottom: 0;
+}
+.content-panel + .content-panel {
+  border-top: 0;
+}
+.content-panel .crumbs + h1 {
+  margin-top: var(--gap-28);
+}
+.content-panel h1 + .page-lead {
+  margin-top: var(--gap-22);
+}
+@media (min-width: 72rem) {
+  :root {
+    --sl-content-pad-x: var(--space-16);
+  }
+  [data-has-sidebar][data-has-toc] .main-pane {
+    --sl-content-margin-inline: auto;
+    flex: 1;
+    width: auto;
+    min-width: 0;
+  }
+  [data-has-sidebar]:not([data-has-toc]) .page {
+    --sl-content-margin-inline: 0 auto;
+  }
+  .right-sidebar-container {
+    flex: 0 0 var(--contents-width);
+    width: auto;
+  }
+  .right-sidebar {
+    position: sticky;
+    top: var(--sl-nav-height);
+    height: auto;
+    max-height: calc(100vh - var(--sl-nav-height));
+    padding-top: 0;
+    border: 0;
+  }
+  .right-sidebar-panel {
+    padding: var(--gap-56) var(--space-6) var(--space-6) 0;
+  }
+  .right-sidebar-panel .sl-container {
+    width: auto;
+    max-width: none;
+  }
+}
+
+/* Small mono labels: side menu groups, "On this page", card labels. */
+.eyebrow,
+.sidebar-content .group-label .large,
+.right-sidebar-panel h2 {
+  font: var(--type-eyebrow);
+  letter-spacing: var(--track-eyebrow);
+  text-transform: uppercase;
+  color: var(--text-subtle);
+}
+.sidebar-content .group-label .large {
+  font: var(--type-fact-name);
+}
+
+/* Side menu */
+.sidebar-content {
+  padding: var(--gap-20) var(--space-4) 0 var(--gap-20);
+}
+.sidebar-content .top-level > li + li {
+  margin-top: 0;
+}
+.sidebar-content summary {
+  padding: var(--gap-22) var(--space-3) var(--gap-6);
+}
+.sidebar-content ul ul li {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.sidebar-content li a {
+  padding: var(--gap-6) var(--space-3);
+  border-radius: var(--radius-sm);
+  font: var(--type-small);
+  line-height: 1.2;
+  color: var(--text-muted);
+}
+.sidebar-content li a:hover {
+  color: var(--text);
+}
+.sidebar-content li a[aria-current="page"] {
+  background: var(--surface-raised);
+  color: var(--text);
+  font-weight: 400;
+}
+/* Groups fold. The arrow shows on closed ones, and when you reach for it. */
+.sidebar-content .caret {
+  color: var(--text-subtle);
+}
+.sidebar-content details[open] > summary:not(:hover, :focus-visible) .caret {
+  opacity: 0;
+}
+@media (max-width: 49.99rem) {
+  .sidebar-content li a {
+    padding-block: var(--gap-10);
+  }
+}
+
+/* On this page */
+.right-sidebar-panel li a {
+  --pad-inline: var(--space-3);
+  padding-block: 7px;
+  border-radius: var(--radius-sm);
+  font: var(--type-small);
+  line-height: 1.2;
+  color: var(--text-subtle);
+}
+.right-sidebar-panel li a[aria-current="true"] {
+  background: var(--surface-raised);
+  color: var(--text);
+}
+.right-sidebar-panel h2 {
+  margin: 0 0 var(--gap-10);
+  padding-inline: var(--space-3);
+}
+
+/* Search box */
+site-search button[data-open-modal] > kbd,
+site-search button[data-open-modal] kbd {
+  font-family: var(--font-mono);
+}
+site-search button[data-open-modal] > svg {
+  flex: none;
+  width: 15px;
+  height: 15px;
+  background: currentColor;
+  -webkit-mask: url("/brand/icon-search.svg") center / contain no-repeat;
+  mask: url("/brand/icon-search.svg") center / contain no-repeat;
+}
+site-search button[data-open-modal] > svg > * {
+  display: none;
+}
+@media (max-width: 49.99rem) {
+  .home-hero site-search button[data-open-modal] {
+    justify-content: center;
+    width: 100%;
+    height: var(--button-sm-height);
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-pill);
+    background: var(--surface);
+  }
+  .home-hero site-search button[data-open-modal] > span {
+    display: block;
+    font: var(--type-small);
+    color: var(--text-subtle);
+  }
+}
+@media (min-width: 50rem) {
+  site-search button[data-open-modal] {
+    gap: var(--gap-10);
+    max-width: none;
+    height: var(--button-sm-height);
+    padding-inline: var(--space-4);
+    border-color: var(--line-strong);
+    border-radius: var(--radius-pill);
+    background: var(--surface);
+    font: var(--type-small);
+    color: var(--text-subtle);
+  }
+  site-search button[data-open-modal] > kbd {
+    gap: 0;
+    padding: 2px 7px;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-xs);
+    background: none;
+    font-size: var(--column-size);
+  }
+}
+
+/* Buttons and icons, as in assay-board. */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--gap-10);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-pill);
+  font: 500 var(--button-sm-size) / 1.2 var(--font-sans);
+  text-decoration: none;
+  color: var(--text);
+  background: var(--surface);
+}
+.btn:hover {
+  background-color: var(--surface-raised);
+}
+.btn--primary,
+.btn--primary:hover {
+  border-color: transparent;
+  background: var(--button-primary-fill) border-box;
+  color: var(--button-primary-text);
+  box-shadow: var(--button-primary-shadow);
+  font-weight: 600;
+}
+.btn--sm {
+  min-height: var(--button-sm-height);
+  padding: var(--space-2) var(--gap-20);
+}
+.btn--quiet {
+  border-color: transparent;
+  background: none;
+  color: var(--text-muted);
+}
+.icon-external {
+  flex: none;
+  display: inline-block;
+  width: 11px;
+  height: 11px;
+  background: currentColor;
+  -webkit-mask: url("/brand/icon-external.svg") center / contain no-repeat;
+  mask: url("/brand/icon-external.svg") center / contain no-repeat;
+}
+.chrome-text {
+  background: var(--headline-fill);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  /* Room for descenders inside the clipped box. */
+  padding-bottom: 0.12em;
+}
+@media (forced-colors: active) {
+  .chrome-text {
+    color: CanvasText;
+    background: none;
+  }
+  .icon-external {
+    forced-color-adjust: none;
+    background: CanvasText;
+  }
+}
+
+/* Article text */
+.sl-markdown-content {
+  font: var(--type-prose);
+  color: var(--text-muted);
+}
+.page-lead,
+main:not(:has(.page-lead)) .sl-markdown-content > p:first-child {
+  margin: var(--gap-22) 0 0;
+  font: var(--type-lead);
+  line-height: 1.6;
+  color: var(--text-soft);
+  text-wrap: pretty;
+}
+.sl-markdown-content strong:not(:where(.not-content *)) {
+  font-weight: 500;
+  color: var(--text);
+}
+.sl-markdown-content code:not(:where(.not-content *)) {
+  margin: 0;
+  padding: 0;
+  font-size: 0.86em;
+  color: var(--text);
+}
+.sl-markdown-content a:not(:where(.not-content *)) code {
+  color: inherit;
+}
+.sl-markdown-content > :is(p, ul, ol) + :is(ul, ol) {
+  margin-top: var(--gap-14);
+}
+.sl-markdown-content > :is(.table-card, .key-code, .figures, .testnet-note, blockquote, aside) {
+  margin-top: var(--gap-18);
+}
+.sl-markdown-content > :is(.expressive-code, .table-card, .key-code, .figures) + :is(p, ul, ol) {
+  margin-top: var(--gap-26);
+}
+.sl-markdown-content > .expressive-code {
+  margin-top: var(--gap-18);
+}
+.sl-markdown-content blockquote:not(:where(.not-content *)) {
+  border-inline-start-color: var(--line-strong);
+}
+
+/* Pages whose introduction is the description: space before the text. */
+main:has(.page-lead) .sl-markdown-content > :is(p, ul, ol, .table-card):first-child {
+  margin-top: var(--gap-28);
+}
+/* 404: Starlight's hero, in the brand's headline style. */
 .hero h1 {
-  font-family: var(--assay-serif);
-  font-weight: 600;
-  letter-spacing: -0.005em;
+  font: var(--type-h1-sm);
+  letter-spacing: var(--track-h1);
 }
 
-.site-title {
-  font-family: var(--assay-serif);
+/* Headings */
+.sl-markdown-content h2:not(:where(.not-content *)) {
+  font: var(--type-h4);
+  letter-spacing: var(--track-card-title);
+}
+.sl-markdown-content h3:not(:where(.not-content *)) {
+  font: var(--type-title);
+}
+.sl-markdown-content h4:not(:where(.not-content *)) {
+  font: 600 var(--body-size) / 1.6 var(--font-sans);
+}
+.sl-markdown-content > .sl-heading-wrapper:not(:first-child) {
+  margin-top: var(--gap-30);
+}
+.sl-markdown-content > .sl-heading-wrapper.level-h2:not(:first-child) {
+  margin-top: calc(var(--gap-28) + var(--gap-14));
+}
+.sl-markdown-content > .sl-heading-wrapper:first-child {
+  margin-top: var(--gap-40);
+}
+
+/* Callouts: all neutral, the title carries the meaning. */
+.starlight-aside,
+.testnet-note {
+  position: relative;
+  padding: var(--space-4) var(--gap-20) var(--space-4) calc(var(--gap-20) + var(--space-6));
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  font: var(--type-callout);
+  color: var(--text-soft);
+}
+.sl-markdown-content > :is(.starlight-aside, .testnet-note):not(:first-child) {
+  margin-top: var(--gap-28);
+}
+.sl-markdown-content > :is(.starlight-aside, .testnet-note):first-child {
+  margin-top: var(--gap-28);
+}
+.starlight-aside::before,
+.testnet-note::before {
+  content: "";
+  position: absolute;
+  top: calc(var(--space-4) + 0.55em);
+  left: var(--gap-20);
+  width: var(--gap-6);
+  height: var(--gap-6);
+  border-radius: 50%;
+  background: var(--text-subtle);
+}
+.starlight-aside .starlight-aside__title {
+  font: var(--type-callout);
   font-weight: 600;
+  color: var(--text);
+}
+.starlight-aside .starlight-aside__icon {
+  display: none;
+}
+.starlight-aside .starlight-aside__title + .starlight-aside__content {
+  margin-top: var(--space-1);
+}
+.sl-markdown-content .starlight-aside code:not(:where(.not-content *)) {
+  background: none;
+}
+/* The one blue note (Figma): where the contracts run. It isn't a status. */
+.testnet-note {
+  border-color: var(--accent-line-soft);
+  background: var(--card-wash-top-left), var(--surface);
+}
+.testnet-note::before {
+  background: var(--glow);
+  box-shadow: var(--glow-dot);
+}
+.testnet-note strong:not(:where(.not-content *)) {
+  font-weight: 600;
+}
+.sl-markdown-content .testnet-note a:not(:where(.not-content *)) {
+  color: var(--accent-text);
+  text-decoration-color: var(--accent-line-soft);
+  overflow-wrap: anywhere;
+}
+
+/* Tables sit in a card (MarkdownContent.astro) and scroll inside it. */
+.table-card {
+  overflow-x: auto;
+  padding: var(--space-1) var(--space-2);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  background: var(--card-fill);
+  box-shadow: var(--card-edge);
+}
+.sl-markdown-content .table-card table {
+  display: table;
+  width: 100%;
+  margin: 0;
+  border-collapse: collapse;
+  font: var(--type-small);
+  line-height: 1.6;
+}
+.sl-markdown-content .table-card :is(th, td),
+.sl-markdown-content .table-card :is(th, td):is(:first-child, :last-child) {
+  padding: var(--gap-14) var(--space-4);
+  border-color: var(--surface-raised);
+  color: var(--text-soft);
+}
+.sl-markdown-content .table-card td:first-child:nth-child(n) {
+  color: var(--text);
+}
+.sl-markdown-content .table-card td:first-child > code:only-child {
+  font-size: var(--note-size);
+}
+.sl-markdown-content .table-card thead th:nth-child(n) {
+  border-color: var(--line);
+  font: var(--type-column);
+  letter-spacing: var(--track-column);
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--text-subtle);
+}
+.sl-markdown-content .table-card tbody tr:last-child > * {
+  border-bottom: 0;
+}
+
+/* Figures in a row, e.g. the standard policy. */
+.sl-markdown-content ul.figures {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(8.75rem, 1fr));
+  gap: var(--gap-10);
+  padding: 0;
+  list-style: none;
+}
+.sl-markdown-content .figures li {
+  margin: 0;
+  padding: var(--space-4);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  box-shadow: var(--card-edge);
+  font: var(--type-note);
+  font-size: var(--fact-label-size);
+  line-height: 1.2;
+}
+.sl-markdown-content .figures strong {
+  display: block;
+  width: fit-content;
+  margin-bottom: var(--gap-6);
+  background: var(--headline-fill);
+  -webkit-background-clip: text;
+  background-clip: text;
+  font: var(--type-figure-sm);
+  color: transparent;
+}
+@media (forced-colors: active) {
+  .sl-markdown-content .figures strong {
+    color: CanvasText;
+  }
+}
+
+/* Code: the file name and Copy sit above the block. */
+.expressive-code .frame {
+  position: relative;
+  box-shadow: none;
+}
+.expressive-code .frame .header {
+  display: none;
+}
+.expressive-code .frame:is(.has-title, .is-terminal) .header {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  min-height: var(--space-6);
+  margin-bottom: var(--gap-10);
+  padding: 0 calc(var(--space-16) + var(--space-4)) 0 var(--space-1);
+  border: 0;
+  background: none;
+}
+.expressive-code .frame .header :is(.title, .sr-only) {
+  position: static;
+  width: auto;
+  height: auto;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  clip-path: none;
+  clip: auto;
+  font: var(--type-eyebrow);
+  color: var(--text-subtle);
+  overflow-wrap: anywhere;
+}
+.expressive-code .frame .header :is(.title, .header)::before,
+.expressive-code .frame .header .title:empty,
+.expressive-code .frame .header .title::after,
+.expressive-code .frame .header::before,
+.expressive-code .frame .header::after {
+  display: none;
+}
+.expressive-code .frame pre {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  background: var(--card-fill);
+  box-shadow: var(--card-edge);
+}
+.expressive-code .frame pre > code {
+  padding: var(--gap-22) 0;
+  font: var(--type-code);
+}
+.expressive-code .frame pre .ec-line .code {
+  padding-inline: var(--space-6);
+}
+.key-code .expressive-code .frame pre {
+  border-color: var(--accent-line-soft);
+  box-shadow: var(--glow-card-soft), var(--card-edge);
+}
+.expressive-code .frame .copy {
+  inset-block-start: 0;
+  inset-inline-end: var(--space-1);
+}
+.expressive-code .frame:not(.has-title, .is-terminal) .copy {
+  inset-block-start: var(--gap-10);
+  inset-inline-end: var(--gap-10);
+}
+.expressive-code .frame .copy button {
+  width: auto;
+  height: var(--space-6);
+  padding: 0 var(--gap-10);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-pill);
+  background: var(--bg);
+  opacity: 1;
+  font: var(--type-eyebrow);
+  color: var(--text-muted);
+}
+.expressive-code .frame .copy button:hover {
+  color: var(--text);
+}
+.expressive-code .frame .copy button::before {
+  content: "Copy";
+  position: static;
+  border: 0;
+  background: none;
+  opacity: 1;
+}
+.expressive-code .frame .copy button :is(div, &::after),
+.expressive-code .frame .copy button::after {
+  display: none;
+}
+
+/* Links in text: text colour, underlined; blue on hover. */
+.sl-markdown-content a:not(:where(.not-content *, .sl-link-button)) {
+  color: var(--text);
+  text-decoration-color: var(--line-strong);
+}
+.sl-markdown-content a:not(:where(.not-content *, .sl-link-button)):hover {
+  color: var(--accent-text);
+  text-decoration-color: currentColor;
+}
+:focus-visible {
+  outline-color: var(--focus);
+}
+
+/* The header shows the Figma lockup (src/assets/), then "Docs" beside it. */
+.site-title {
+  gap: var(--gap-14);
+}
+.site-title img {
+  height: 32px;
+}
+.site-title::after {
+  content: "Docs" / "";
+  align-self: center;
+  font: var(--type-eyebrow);
+  letter-spacing: var(--track-eyebrow);
+  text-transform: uppercase;
+  color: var(--accent-text);
 }
 
 /* Figures line up. */
@@ -93,53 +656,36 @@ h1#_top,
   font-variant-numeric: tabular-nums;
 }
 
-/* A hairline in brass under the page title, like a ledger rule. */
-.content-panel:first-of-type h1#_top::after {
-  content: "";
-  display: block;
-  width: 4rem;
-  height: 3px;
-  margin-top: 0.75rem;
-  background: var(--assay-brass);
-}
-
 /* Long contract IDs and hashes wrap in running text instead of pushing the
    page sideways; in tables, identifiers stay whole and the table scrolls. */
 .sl-markdown-content :is(p, li) > code {
   overflow-wrap: anywhere;
 }
 
-/* Architecture status tags: [Built], [Demo sprint], [SCF T1/T2/T3]. */
+/* Architecture status tags: [Built], [Demo sprint], [T1/T2/T3]. All neutral:
+   the label carries the meaning. */
 .tag {
   display: inline-block;
-  font: 500 0.75rem/1.4 var(--sl-font-mono);
-  letter-spacing: 0.03em;
-  padding: 0.05rem 0.45rem;
-  border-radius: 2px;
-  border: 1px solid var(--sl-color-gray-5);
-  color: var(--sl-color-white);
+  font: var(--type-label);
+  letter-spacing: var(--track-label);
+  padding: 0.05rem 0.6rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--line-strong);
+  color: var(--text);
   vertical-align: middle;
   white-space: nowrap;
 }
-.tag.built {
-  border-color: var(--sl-color-accent);
-  background: var(--sl-color-accent-low);
-}
-.tag.sprint {
-  border-color: var(--sl-color-orange);
-  background: var(--sl-color-orange-low);
-}
-
 /* Diagrams rendered from the architecture (light and dark versions). */
 .diagram {
   margin-block: 1.5rem;
 }
-.diagram img {
+.diagram img,
+.sl-markdown-content img[src^="/diagrams/"] {
   width: 100%;
   height: auto;
-  background: #f4f1ea;
-  border: 1px solid var(--sl-color-gray-5);
-  border-radius: 6px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
   padding: 1rem;
 }
 
@@ -149,4 +695,12 @@ h1#_top,
     transition: none !important;
     animation: none !important;
   }
+}
+
+/* Testnet runs: each run is its own section (TestnetRuns.astro). */
+.sl-markdown-content .run {
+  margin-top: var(--gap-56);
+}
+.sl-markdown-content .run .table-card {
+  margin-block: var(--gap-18) var(--gap-26);
 }

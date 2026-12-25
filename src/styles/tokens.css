@@ -1,0 +1,469 @@
+/* Assay design tokens. The only place brand values are written down.
+   Source: Figma "ASSAY – WEBSITE", page DESIGN SYSTEM, "Brand system v2".
+   Names are Figma's. This file is identical in assay-board and assay-docs;
+   `pnpm check-tokens` compares the two.
+
+   "Not named in Figma" = the value is in the Figma layers without a token.
+   "Not in Figma" = a gap we filled; replace it when the design covers it. */
+
+:root,
+[data-theme="dark"] {
+  /* Palette */
+  --black: #000000;
+  --white: #ffffff;
+  --blue-500: #0163f1;
+  --blue-400: #2f86ff;
+  --blue-300: #7fb2ff;
+  --blue-200: #c8ddff;
+  --blue-700: #0152c9;
+  --chrome-100: #f2f2f2;
+  --chrome-300: #d4d4d4;
+  --chrome-500: #a3a3a3;
+  --chrome-700: #8e8e8e;
+  --gray-400: #b3b3b3;
+  --gray-500: #8f8f8f;
+  --paper: #fafaf7;
+
+  /* Semantic colours, dark */
+  --bg: #000000;
+  --surface: rgba(255, 255, 255, 0.04);
+  --surface-raised: rgba(255, 255, 255, 0.07);
+  --line: rgba(255, 255, 255, 0.12);
+  --line-strong: rgba(255, 255, 255, 0.32);
+  --text: #ffffff;
+  --text-muted: #b3b3b3;
+  --text-subtle: #8f8f8f;
+  --accent: #0163f1;
+  --accent-text: #7fb2ff;
+  --on-accent: #ffffff;
+  --glow: #2f86ff;
+  --accent-bright: #2f86ff;
+  --focus: #2f86ff;
+
+  /* Gradients. Stops without a palette name are not named in Figma. */
+  --gradient-chrome-text: linear-gradient(
+    110deg,
+    #8e8e8e 0%,
+    #ffffff 22%,
+    #d9d9d9 38%,
+    #ffffff 52%,
+    #a3a3a3 70%,
+    #ffffff 100%
+  );
+  --gradient-blue-text: linear-gradient(110deg, #9cc4ff 0%, #2f86ff 40%, #0163f1 70%, #7fb2ff 100%);
+  --gradient-silver-card: linear-gradient(
+    165deg,
+    #ffffff 0%,
+    #d4d4d4 45%,
+    #f4f4f4 62%,
+    #a8a8a8 100%
+  );
+  --gradient-blue-card: linear-gradient(180deg, #1a74ff 0%, #0163f1 45%, #0152c9 100%);
+  --gradient-census-bar: linear-gradient(90deg, #ffffff 0%, #9a9a9a 62%, #2f86ff 100%);
+  --gradient-hairline: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.4) 36%,
+    #2f86ff 50%,
+    rgba(255, 255, 255, 0.4) 64%,
+    transparent 100%
+  );
+
+  /* Component values, dark. Read from the Figma layers; not named there. */
+  --headline-fill: var(--gradient-chrome-text);
+  --figure-accent-fill: var(--gradient-blue-text);
+  --card-fill: linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0));
+  --card-edge: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  --button-primary-fill: linear-gradient(180deg, #ffffff, #cfcfcf);
+  --button-primary-text: #000000;
+  --button-primary-shadow:
+    0 10px 40px rgba(255, 255, 255, 0.16), inset 0 -1px 0 rgba(0, 0, 0, 0.25);
+  --button-accent-shadow: 0 10px 40px rgba(1, 99, 241, 0.35);
+  --accent-line: rgba(140, 190, 255, 0.7);
+  --accent-line-soft: rgba(47, 134, 255, 0.45);
+  --accent-wash: radial-gradient(120% 120% at 100% 0%, rgba(1, 99, 241, 0.22), transparent 70%);
+  --glow-card: 0 0 90px rgba(1, 99, 241, 0.4);
+  --glow-dot: 0 0 10px #2f86ff;
+  --numeral: rgba(255, 255, 255, 0.45);
+  --numeral-on-accent: rgba(199, 222, 255, 0.9);
+  --text-on-accent-muted: rgba(255, 255, 255, 0.88);
+
+  /* Landing page, dark. Read from the Figma layers; not named there. */
+  --text-soft: #d6d6d6;
+  --card-fill-up: linear-gradient(5deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0) 60%);
+  --card-wash-corner: radial-gradient(
+    300px 180px at 100% 100%,
+    rgba(1, 99, 241, 0.32),
+    transparent 70%
+  );
+  --glow-card-soft: 0 0 60px rgba(1, 99, 241, 0.1);
+  --silver-card-shadow: 0 20px 60px rgba(255, 255, 255, 0.08), inset 0 1px 0 #ffffff;
+  --wash-hero:
+    radial-gradient(460px 340px at 76% 42%, rgba(255, 255, 255, 0.09), transparent 70%),
+    radial-gradient(360px 220px at 76% 30%, rgba(1, 99, 241, 0.2), transparent 70%);
+  --wash-beam: linear-gradient(
+    112deg,
+    transparent calc(34% - 188px),
+    rgba(255, 255, 255, 0.04) calc(34% - 56px),
+    rgba(255, 255, 255, 0.1) 34%,
+    rgba(255, 255, 255, 0.04) calc(34% + 56px),
+    transparent calc(34% + 188px)
+  );
+  --wash-left: radial-gradient(520px 520px at 0% 24%, rgba(255, 255, 255, 0.05), transparent 70%);
+  --wash-top: radial-gradient(700px 300px at 50% 0%, rgba(255, 255, 255, 0.06), transparent 70%);
+  --wash-blue: radial-gradient(520px 300px at 86% 86%, rgba(1, 99, 241, 0.14), transparent 70%);
+  --wash-corner: radial-gradient(
+    520px 340px at 100% 100%,
+    rgba(255, 255, 255, 0.05),
+    transparent 70%
+  );
+  --wash-below: radial-gradient(
+    800px 260px at 50% 125%,
+    rgba(255, 255, 255, 0.07),
+    transparent 70%
+  );
+  --wash-board:
+    radial-gradient(300px 200px at 92% 60%, rgba(1, 99, 241, 0.16), transparent 70%),
+    radial-gradient(520px 320px at 82% 30%, rgba(255, 255, 255, 0.07), transparent 70%);
+  --wash-asset: radial-gradient(560px 360px at 80% 20%, rgba(255, 255, 255, 0.08), transparent 70%);
+  --wash-method: radial-gradient(
+    640px 360px at 75% 10%,
+    rgba(255, 255, 255, 0.08),
+    transparent 70%
+  );
+  --wash-docs:
+    radial-gradient(300px 180px at 50% 50%, rgba(1, 99, 241, 0.2), transparent 70%),
+    radial-gradient(700px 420px at 50% 50%, rgba(255, 255, 255, 0.11), transparent 70%);
+  --card-wash-top-left: radial-gradient(
+    300px 122px at 0% 0%,
+    rgba(1, 99, 241, 0.18),
+    transparent 70%
+  );
+  --card-wash-top-right: radial-gradient(
+    420px 202px at 100% 0%,
+    rgba(1, 99, 241, 0.16),
+    transparent 70%
+  );
+  --wash-footer:
+    radial-gradient(700px 160px at 50% 0%, rgba(255, 255, 255, 0.07), transparent 70%),
+    radial-gradient(420px 120px at 50% 0%, rgba(1, 99, 241, 0.2), transparent 70%);
+
+  /* Typefaces. All three are open source (SIL OFL 1.1). */
+  --font-serif: "Fraunces Variable", "Fraunces", Georgia, "Times New Roman", serif;
+  --font-sans:
+    "Inter Tight Variable", "Inter Tight", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono:
+    "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  /* Type sizes. The largest value is Figma's; the smaller end of each clamp is
+     for narrow screens (360px) and is not in Figma. */
+  --display-xl-size: clamp(4rem, 2.7143rem + 5.714vw, 7rem);
+  --quote-size: clamp(1.625rem, 1.0893rem + 2.381vw, 2.875rem);
+  --h1-size: clamp(2.5rem, 1.4286rem + 4.762vw, 5rem);
+  --h2-size: clamp(2rem, 1.4643rem + 2.381vw, 3.25rem);
+  --h3-size: clamp(1.75rem, 1.4286rem + 1.4286vw, 2.5rem);
+  --h4-size: clamp(1.375rem, 1.1607rem + 0.9524vw, 1.875rem);
+  --title-size: 1.375rem;
+  --lead-size: 1.1875rem;
+  --body-size: 1rem;
+  --small-size: 0.875rem;
+  --caption-size: 0.75rem;
+  --eyebrow-size: 0.75rem;
+  --figure-xl-size: clamp(1.75rem, 1.3214rem + 1.9048vw, 2.75rem);
+  --figure-card-size: clamp(1.75rem, 1.4286rem + 1.4286vw, 2.5rem);
+  --figure-size: 0.875rem;
+  --label-size: 0.75rem;
+  --column-size: 0.6875rem;
+  /* Used on the landing page; not named in Figma. */
+  --card-body-size: 0.9375rem;
+  --note-size: 0.8125rem;
+  /* The board headline: smaller than h1, beside the figures. */
+  --h1-sm-size: clamp(2.25rem, 1.6071rem + 2.8571vw, 3.75rem);
+  --figure-lg-size: 1.625rem;
+  /* Asset page; not named in Figma. */
+  --card-title-size: clamp(1.375rem, 1.2143rem + 0.7143vw, 1.75rem);
+  --figure-fact-size: clamp(1.75rem, 1.5893rem + 0.7143vw, 2.125rem);
+  /* Method page; not named in Figma. */
+  --section-title-size: clamp(1.75rem, 1.5357rem + 0.9524vw, 2.25rem);
+  --prose-size: 1.03125rem;
+  --numbered-size: 0.96875rem;
+  --numeral-sm-size: 2.5rem;
+  --formula-size: clamp(1.375rem, 1.0893rem + 1.2698vw, 1.875rem);
+  --fraction-size: clamp(1.125rem, 1.0179rem + 0.4762vw, 1.375rem);
+  /* Docs; not named in Figma. */
+  --docs-title-size: clamp(3.25rem, 2.2679rem + 4.3651vw, 6rem);
+  --h2-sm-size: clamp(1.75rem, 1.3929rem + 1.5873vw, 2.75rem);
+  --way-title-size: clamp(1.625rem, 1.4464rem + 0.7937vw, 2.125rem);
+  --way-numeral-size: 5.5rem;
+  --lead-lg-size: 1.25rem;
+  --pager-title-size: 1.0625rem;
+  --callout-size: 0.90625rem;
+  --figure-sm-size: 1.5rem;
+  --fact-label-size: 0.78125rem;
+  --fact-mono-size: 0.84375rem;
+
+  /* Type styles, for the `font` shorthand. Pair each with its tracking. */
+  --type-display-xl: 700 var(--display-xl-size) / 0.95 var(--font-serif);
+  --type-quote: 600 var(--quote-size) / 1.18 var(--font-serif);
+  --type-h1: 600 var(--h1-size) / 1 var(--font-serif);
+  --type-h1-sm: 600 var(--h1-sm-size) / 1.02 var(--font-serif);
+  --type-code-xl: 600 var(--display-xl-size) / 1.02 var(--font-serif);
+  --type-card-title: 600 var(--card-title-size) / 1.08 var(--font-serif);
+  --type-section-title: 600 var(--section-title-size) / 1.08 var(--font-serif);
+  --type-prose: 400 var(--prose-size) / 1.7 var(--font-sans);
+  --type-numbered: 400 var(--numbered-size) / 1.65 var(--font-sans);
+  --type-numeral-sm: 600 var(--numeral-sm-size) / 1 var(--font-serif);
+  --type-formula: 600 var(--formula-size) / 1.2 var(--font-serif);
+  --type-fraction: 600 var(--fraction-size) / 1.2 var(--font-serif);
+  --type-condition: 400 var(--card-title-size) / 1.7 var(--font-mono);
+  --type-docs-title: 600 var(--docs-title-size) / 1.02 var(--font-serif);
+  --type-h2-sm: 600 var(--h2-sm-size) / 1.08 var(--font-serif);
+  --type-way-title: 600 var(--way-title-size) / 1.2 var(--font-serif);
+  --type-way-numeral: 600 var(--way-numeral-size) / 1 var(--font-serif);
+  --type-lead-lg: 400 var(--lead-lg-size) / 1.55 var(--font-sans);
+  --type-pager-title: 600 var(--pager-title-size) / 1.2 var(--font-sans);
+  --type-tile-title: 600 var(--lead-size) / 1.2 var(--font-sans);
+  --type-callout: 400 var(--callout-size) / 1.6 var(--font-sans);
+  --type-code: 400 var(--fact-mono-size) / 1.7 var(--font-mono);
+  --type-figure-sm: 500 var(--figure-sm-size) / 1.1 var(--font-mono);
+  --type-status: 600 var(--card-title-size) / 1.2 var(--font-sans);
+  --type-h2: 600 var(--h2-size) / 1.04 var(--font-serif);
+  --type-h3: 600 var(--h3-size) / 1.1 var(--font-serif);
+  --type-h4: 600 var(--h4-size) / 1.15 var(--font-serif);
+  --type-title: 600 var(--title-size) / 1.3 var(--font-sans);
+  --type-lead: 400 var(--lead-size) / 1.55 var(--font-sans);
+  --type-body: 400 var(--body-size) / 1.6 var(--font-sans);
+  --type-small: 400 var(--small-size) / 1.55 var(--font-sans);
+  --type-caption: 400 var(--caption-size) / 1.5 var(--font-sans);
+  --type-eyebrow: 400 var(--eyebrow-size) / 1.4 var(--font-mono);
+  --type-figure-xl: 500 var(--figure-xl-size) / 1.1 var(--font-mono);
+  --type-figure-card: 500 var(--figure-card-size) / 1.1 var(--font-mono);
+  --type-figure: 400 var(--figure-size) / 1.4 var(--font-mono);
+  --type-card-body: 400 var(--card-body-size) / 1.6 var(--font-sans);
+  --type-note: 400 var(--note-size) / 1.6 var(--font-sans);
+  --type-figure-lg: 500 var(--figure-lg-size) / 1.3 var(--font-mono);
+  --type-column: 500 var(--column-size) / 1.35 var(--font-mono);
+  --type-figure-fact: 500 var(--figure-fact-size) / 1.1 var(--font-mono);
+  --type-fact-name: 400 var(--column-size) / 1.35 var(--font-mono);
+  --type-fact-label: 400 var(--fact-label-size) / 1.5 var(--font-mono);
+  --type-fact: 400 var(--card-body-size) / 1.5 var(--font-sans);
+  --type-fact-mono: 400 var(--fact-mono-size) / 1.5 var(--font-mono);
+  --type-footnote: 400 var(--caption-size) / 1.7 var(--font-mono);
+  --type-label: 500 var(--label-size) / 1.4 var(--font-mono);
+
+  /* Letter spacing, measured from the Figma layers. */
+  --track-display-xl: -0.02em;
+  --track-quote: -0.02em;
+  --track-h1: -0.035em;
+  --track-code-xl: -0.04em;
+  --track-card-title: -0.025em;
+  --track-h2: -0.03em;
+  --track-h3: -0.02em;
+  --track-h4: -0.02em;
+  --track-eyebrow: 0.1em;
+  --track-label: 0.06em;
+  --track-column: 0.08em;
+
+  /* Component type outside the scale; not named in Figma. */
+  --step-numeral-size: 6.5rem;
+  --track-step-numeral: -0.03em;
+  --numeral-stroke: 1.2px;
+  --pan-label-size: 0.625rem;
+  --button-size: 1rem;
+  --button-sm-size: 0.9375rem;
+
+  /* Space, 4px base */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-24: 96px;
+  /* Spacing the Figma layers use outside that scale, named by pixel size;
+     not named in Figma. */
+  --gap-6: 6px;
+  --gap-10: 10px;
+  --gap-14: 14px;
+  --gap-18: 18px;
+  --gap-20: 20px;
+  --gap-22: 22px;
+  --gap-26: 26px;
+  --gap-28: 28px;
+  --gap-30: 30px;
+  --gap-36: 36px;
+  --gap-40: 40px;
+  --gap-56: 56px;
+  --gap-72: 72px;
+  --gap-80: 80px;
+  --gap-112: 112px;
+  --gap-120: 120px;
+  --content-width: 1136px;
+  /* Drawn on the landing page, wider than the 1136px column in the spec. */
+  --page-width: 1200px;
+  /* Text widths and component sizes from the Figma layers; not named there. */
+  --measure-lead: 540px;
+  --measure-body: 640px;
+  --measure-note: 560px;
+  --measure-step: 520px;
+  --measure-long-note: 820px;
+  --measure-footer: 460px;
+  --balance-width: 502px;
+  --field-compact-height: 228px;
+  --control-height: 41px;
+  --chip-height: 35px;
+  --status-icon-size: 16px;
+  --status-icon-small: 12px;
+  --status-icon-large: 26px;
+  --share-bar-height: 4px;
+  --timeline-dot: 12px;
+  --timeline-halo: 32px;
+  --status-card-width: 440px;
+  --census-card-width: 380px;
+  --contents-width: 240px;
+  --reading-width: 780px;
+  --formula-note-width: 220px;
+  --docs-bar-height: 74px;
+  --docs-home-bar-height: 64px;
+  --docs-menu-width: 280px;
+  --docs-text-width: 792px;
+  --docs-search-width: 454px;
+  --docs-search-wide: 554px;
+  --docs-tagline-width: 720px;
+  --docs-footer-width: 560px;
+  --way-min-height: 394px;
+  --age-bar-height: 10px;
+  --age-tick-height: 22px;
+  --number-column: 68px;
+  --list-number-column: 40px;
+  --date-column: 176px;
+  --pager-size: 38px;
+  --tools-width: 588px;
+  --kind-column: 159px;
+  --card-min-height: 150px;
+  --step-min-height: 380px;
+  --button-height: 52px;
+  --button-sm-height: 44px;
+
+  /* Corners */
+  --radius-bar: 2px;
+  --radius-xs: 6px;
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-card: 16px;
+  --radius-tile: 18px;
+  --radius-panel: 20px;
+  --radius-lg: 22px;
+  --radius-pill: 999px;
+}
+
+/* Light: once for visitors whose system asks for it, once for an explicit
+   data-theme="light". The two lists must match; test/tokens.test.ts checks. */
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme]) {
+    --bg: #fafaf7;
+    --surface: #ffffff;
+    --surface-raised: #f2f2ee;
+    --line: #deded7;
+    --line-strong: #8a8a83;
+    --text: #000000;
+    --text-muted: #3d3d3d;
+    --text-subtle: #6b6b6b;
+    --accent: #0163f1;
+    --accent-text: #0152c9;
+    --on-accent: #ffffff;
+    --glow: #2f86ff;
+    --accent-bright: #0163f1;
+    --focus: #0163f1;
+    /* Component values, light. Not in Figma: built from the light colours. */
+    --gradient-census-bar: linear-gradient(90deg, #000000 0%, #6b6b6b 62%, #0163f1 100%);
+    --gradient-hairline: linear-gradient(90deg, #deded7, #deded7);
+    --headline-fill: linear-gradient(#000000, #000000);
+    --figure-accent-fill: linear-gradient(#0152c9, #0152c9);
+    --card-fill: linear-gradient(#ffffff, #ffffff);
+    --card-edge: inset 0 0 0 transparent;
+    --button-primary-fill: linear-gradient(#000000, #000000);
+    --button-primary-text: #ffffff;
+    --button-primary-shadow: 0 0 0 transparent;
+    --button-accent-shadow: 0 0 0 transparent;
+    --accent-line: #0152c9;
+    --accent-line-soft: #0163f1;
+    --accent-wash: linear-gradient(transparent, transparent);
+    --glow-card: 0 0 0 transparent;
+    --glow-dot: 0 0 0 transparent;
+    --numeral: #8a8a83;
+    --text-soft: #3d3d3d;
+    --card-fill-up: linear-gradient(#ffffff, #ffffff);
+    --card-wash-corner: linear-gradient(transparent, transparent);
+    --glow-card-soft: 0 0 0 transparent;
+    --silver-card-shadow: 0 0 0 transparent;
+    --wash-hero: linear-gradient(transparent, transparent);
+    --wash-beam: linear-gradient(transparent, transparent);
+    --wash-left: linear-gradient(transparent, transparent);
+    --wash-top: linear-gradient(transparent, transparent);
+    --wash-blue: linear-gradient(transparent, transparent);
+    --wash-corner: linear-gradient(transparent, transparent);
+    --wash-below: linear-gradient(transparent, transparent);
+    --wash-board: linear-gradient(transparent, transparent);
+    --wash-asset: linear-gradient(transparent, transparent);
+    --card-wash-top-right: linear-gradient(transparent, transparent);
+    --wash-method: linear-gradient(transparent, transparent);
+    --wash-docs: linear-gradient(transparent, transparent);
+    --card-wash-top-left: linear-gradient(transparent, transparent);
+    --wash-footer: linear-gradient(transparent, transparent);
+  }
+}
+[data-theme="light"] {
+  --bg: #fafaf7;
+  --surface: #ffffff;
+  --surface-raised: #f2f2ee;
+  --line: #deded7;
+  --line-strong: #8a8a83;
+  --text: #000000;
+  --text-muted: #3d3d3d;
+  --text-subtle: #6b6b6b;
+  --accent: #0163f1;
+  --accent-text: #0152c9;
+  --on-accent: #ffffff;
+  --glow: #2f86ff;
+  --accent-bright: #0163f1;
+  --focus: #0163f1;
+  /* Component values, light. Not in Figma: built from the light colours. */
+  --gradient-census-bar: linear-gradient(90deg, #000000 0%, #6b6b6b 62%, #0163f1 100%);
+  --gradient-hairline: linear-gradient(90deg, #deded7, #deded7);
+  --headline-fill: linear-gradient(#000000, #000000);
+  --figure-accent-fill: linear-gradient(#0152c9, #0152c9);
+  --card-fill: linear-gradient(#ffffff, #ffffff);
+  --card-edge: inset 0 0 0 transparent;
+  --button-primary-fill: linear-gradient(#000000, #000000);
+  --button-primary-text: #ffffff;
+  --button-primary-shadow: 0 0 0 transparent;
+  --button-accent-shadow: 0 0 0 transparent;
+  --accent-line: #0152c9;
+  --accent-line-soft: #0163f1;
+  --accent-wash: linear-gradient(transparent, transparent);
+  --glow-card: 0 0 0 transparent;
+  --glow-dot: 0 0 0 transparent;
+  --numeral: #8a8a83;
+  --text-soft: #3d3d3d;
+  --card-fill-up: linear-gradient(#ffffff, #ffffff);
+  --card-wash-corner: linear-gradient(transparent, transparent);
+  --glow-card-soft: 0 0 0 transparent;
+  --silver-card-shadow: 0 0 0 transparent;
+  --wash-hero: linear-gradient(transparent, transparent);
+  --wash-beam: linear-gradient(transparent, transparent);
+  --wash-left: linear-gradient(transparent, transparent);
+  --wash-top: linear-gradient(transparent, transparent);
+  --wash-blue: linear-gradient(transparent, transparent);
+  --wash-corner: linear-gradient(transparent, transparent);
+  --wash-below: linear-gradient(transparent, transparent);
+  --wash-board: linear-gradient(transparent, transparent);
+  --wash-asset: linear-gradient(transparent, transparent);
+  --card-wash-top-right: linear-gradient(transparent, transparent);
+  --wash-method: linear-gradient(transparent, transparent);
+  --wash-docs: linear-gradient(transparent, transparent);
+  --card-wash-top-left: linear-gradient(transparent, transparent);
+  --wash-footer: linear-gradient(transparent, transparent);
+}

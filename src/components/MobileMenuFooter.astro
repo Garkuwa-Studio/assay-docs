@@ -1,0 +1,23 @@
+---
+// End of the small-screen menu: the header links that don't fit above.
+import { BOARD, CORE } from "../lib/nav";
+---
+
+<div class="menu-end">
+  <a class="btn btn--primary btn--sm" href={BOARD}>
+    Open the board
+  </a>
+  <a class="btn btn--sm" href={CORE}>
+    GitHub
+  </a>
+</div>
+
+<style>
+  .menu-end {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    padding: var(--space-6) var(--space-3) var(--space-8);
+    border-top: 1px solid var(--line);
+  }
+</style>

@@ -1,49 +1,32 @@
 ---
-// Starlight's footer (edit link, previous/next) plus Assay's links and
-// disclaimer, which appear on every page.
-import Default from "@astrojs/starlight/components/Footer.astro";
+// End of an article: the edit link where the "On this page" column isn't
+// shown, then previous/next. Assay's links and disclaimer are in SiteFooter.
+import EditLink from "./EditLink.astro";
+import Pagination from "./Pagination.astro";
+const { hasSidebar } = Astro.locals.starlightRoute;
 ---
 
-<Default>
-  <slot />
-</Default>
-<div class="assay-footer">
-  <p class="links">
-    <a href="https://assay.wtf/">Board</a>
-    {" · "}
-    <a href="https://github.com/Garkuwa-Studio/assay">Core repo</a>
-    {" · "}
-    <a href="https://github.com/Garkuwa-Studio/assay-docs">Docs repo</a>
-    {" · "}
-    <a href="https://github.com/Garkuwa-Studio">GitHub organisation</a>
-    {" · "}
-    <a href="https://x.com/assaydotwtf" rel="me">
-      X
-    </a>
-    {" · "}
-    <a href="https://www.linkedin.com/company/assaydotwtf/" rel="me">
-      LinkedIn
-    </a>
-  </p>
-  <p class="disclaimer">
-    Assay, by Garkuwa Labs. The board reads Stellar mainnet; Assay's contracts run on Stellar
-    testnet and have not been audited. Figures are as stated by issuers or attestors. Assay is not
-    an audit and not investment advice. Open source under Apache-2.0.
-  </p>
-</div>
+{hasSidebar && (
+  <div class="article-end">
+    <div class="edit-row">
+      <EditLink />
+    </div>
+    <Pagination />
+  </div>
+)}
 
 <style>
-  .assay-footer {
-    margin-top: 2.5rem;
-    padding-top: 1rem;
-    border-top: 1px solid var(--sl-color-hairline);
-    font-size: var(--sl-text-sm);
-    color: var(--sl-color-gray-3);
+  .article-end {
+    display: grid;
+    gap: var(--gap-20);
+    margin-top: var(--gap-56);
   }
-  .assay-footer p {
-    margin: 0 0 0.5rem;
+  .edit-row {
+    margin-inline-start: calc(-1 * var(--space-3));
   }
-  .assay-footer a {
-    color: var(--sl-color-text-accent);
+  @media (min-width: 72rem) {
+    .edit-row {
+      display: none;
+    }
   }
 </style>

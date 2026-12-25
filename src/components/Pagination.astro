@@ -1,0 +1,63 @@
+---
+const { prev, next } = Astro.locals.starlightRoute.pagination;
+---
+
+{(prev || next) && (
+  <nav class="pager print:hidden" aria-label="Previous and next page">
+    {prev && (
+      <a href={prev.href} rel="prev">
+        <span class="way">← Previous</span>
+        <span class="name">{prev.label}</span>
+      </a>
+    )}
+    {next && (
+      <a href={next.href} rel="next">
+        <span class="way">Next →</span>
+        <span class="name">{next.label}</span>
+      </a>
+    )}
+  </nav>
+)}
+
+<style>
+  .pager {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--gap-14);
+  }
+  a {
+    display: grid;
+    align-content: start;
+    gap: var(--gap-6);
+    padding: var(--gap-20) var(--gap-22);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-card);
+    background: var(--card-fill);
+    box-shadow: var(--card-edge);
+    text-decoration: none;
+  }
+  a:hover {
+    border-color: var(--line-strong);
+  }
+  [rel="next"] {
+    grid-column: 2;
+    text-align: end;
+  }
+  .way {
+    font: var(--type-eyebrow);
+    color: var(--text-subtle);
+  }
+  .name {
+    font: var(--type-pager-title);
+    color: var(--text);
+    overflow-wrap: anywhere;
+  }
+  @media (max-width: 559px) {
+    .pager {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    [rel="next"] {
+      grid-column: 1;
+    }
+  }
+</style>

@@ -8,6 +8,7 @@ import { createServer } from "node:http";
 import { dirname, extname, join, normalize } from "node:path";
 import { fileURLToPath } from "node:url";
 import { chromium } from "playwright-core";
+import { lightToken } from "./lib/tokens.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const CHROME =
@@ -56,8 +57,7 @@ try {
     margin: { top: "18mm", bottom: "18mm", left: "16mm", right: "16mm" },
     displayHeaderFooter: true,
     headerTemplate: "<span></span>",
-    footerTemplate:
-      '<div style="font:8px sans-serif;width:100%;text-align:center;color:#4e535a">Assay, by Garkuwa Labs · Technical architecture · page <span class="pageNumber"></span> of <span class="totalPages"></span></div>',
+    footerTemplate: `<div style="font:8px sans-serif;width:100%;text-align:center;color:${lightToken("text-subtle")}">Assay, by Garkuwa Labs · Technical architecture · page <span class="pageNumber"></span> of <span class="totalPages"></span></div>`,
   });
   await browser.close();
   console.log("wrote public/assay-architecture.pdf");

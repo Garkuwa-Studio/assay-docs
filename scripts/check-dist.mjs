@@ -3,7 +3,8 @@
 // build; this covers what it can't see:
 //  1. every page carries the disclaimer;
 //  2. no page points at localhost (canonical and share URLs);
-//  3. every /diagrams/*.svg and the architecture PDF referenced exists.
+//  3. every /diagrams/*.svg and the architecture PDF referenced exists;
+//  4. links written in components (header, home page) go to a page.
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 
@@ -25,6 +26,9 @@ for (const p of pages) {
   if (/localhost|127\.0\.0\.1/.test(html)) errors.push(`${rel}: points at localhost`);
   if (rel !== "/404.html" && !html.includes("not an audit and not investment advice"))
     errors.push(`${rel}: no disclaimer`);
+  for (const [, ref] of html.matchAll(/<a[^>]*\shref="(\/[^"#?]*\/)(?:#[^"]*)?"/g)) {
+    if (!existsSync(join(DIST, ref, "index.html"))) errors.push(`${rel}: no page at ${ref}`);
+  }
   for (const [, ref] of html.matchAll(
     /(?:href|src)="(\/(?:diagrams\/[^"]+|assay-architecture\.pdf))"/g,
   )) {

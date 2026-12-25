@@ -17,6 +17,7 @@ import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { chromium } from "playwright-core";
+import { lightToken } from "./lib/tokens.mjs";
 import { extractMermaid, rewriteLinks, splitTitle, SYNCED, toPage } from "./lib/sync.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -53,6 +54,17 @@ function list(path) {
   );
 }
 
+// Diagrams sit on a light card in both themes.
+const colours = {
+  bg: lightToken("bg"),
+  surface: lightToken("surface"),
+  raised: lightToken("surface-raised"),
+  line: lightToken("line"),
+  text: lightToken("text"),
+  muted: lightToken("text-muted"),
+  accent: lightToken("accent"),
+};
+
 async function renderDiagrams(diagrams) {
   if (!diagrams.length) return new Map();
   const browser = await chromium.launch({ executablePath: CHROME });
@@ -64,7 +76,7 @@ async function renderDiagrams(diagrams) {
   for (const d of diagrams) {
     const svg = await page
       .evaluate(
-        async ({ id, code }) => {
+        async ({ id, code, c }) => {
           // @ts-ignore mermaid is a global in the page
           window.mermaid.initialize({
             startOnLoad: false,
@@ -72,31 +84,31 @@ async function renderDiagrams(diagrams) {
             // Plain SVG text: HTML labels (<br>, foreignObject) don't load in <img>.
             htmlLabels: false,
             flowchart: { htmlLabels: false },
-            fontFamily: "Public Sans, system-ui, sans-serif",
+            fontFamily: "Inter Tight, system-ui, sans-serif",
             themeVariables: {
-              background: "#f4f1ea",
-              primaryColor: "#fbf9f4",
-              primaryTextColor: "#1c1f24",
-              primaryBorderColor: "#1c1f24",
-              secondaryColor: "#ebe6db",
-              tertiaryColor: "#f4f1ea",
-              lineColor: "#4e535a",
-              textColor: "#1c1f24",
-              noteBkgColor: "#ebe6db",
-              noteTextColor: "#1c1f24",
-              noteBorderColor: "#a8792b",
-              actorBkg: "#fbf9f4",
-              actorBorder: "#1c1f24",
-              signalColor: "#1c1f24",
-              clusterBkg: "#ebe6db",
-              clusterBorder: "#c9c3b6",
+              background: c.bg,
+              primaryColor: c.surface,
+              primaryTextColor: c.text,
+              primaryBorderColor: c.text,
+              secondaryColor: c.raised,
+              tertiaryColor: c.bg,
+              lineColor: c.muted,
+              textColor: c.text,
+              noteBkgColor: c.raised,
+              noteTextColor: c.text,
+              noteBorderColor: c.accent,
+              actorBkg: c.surface,
+              actorBorder: c.text,
+              signalColor: c.text,
+              clusterBkg: c.raised,
+              clusterBorder: c.line,
             },
           });
           // @ts-ignore
           const { svg } = await window.mermaid.render(id, code);
           return svg;
         },
-        { id: d.file.replace(/\W/g, "_"), code: d.source },
+        { id: d.file.replace(/\W/g, "_"), code: d.source, c: colours },
       )
       .catch((e) => {
         // A broken diagram in the source must not block the docs: the page

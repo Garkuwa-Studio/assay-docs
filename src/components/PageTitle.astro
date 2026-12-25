@@ -1,0 +1,42 @@
+---
+// Where the page sits, its title, and an introduction. The introduction is the
+// page's first paragraph (styled in assay.css). Pages that open with something
+// else, such as a heading, a source line or a glossary entry, show their
+// description instead.
+import { currentSection } from "../lib/nav";
+const { entry, sidebar } = Astro.locals.starlightRoute;
+const section = currentSection(sidebar);
+const body = (entry.body ?? "").replace(/^\s*(import .*\n)+/, "").trimStart();
+const opensWithText = !/^(#|:::|\||>|```|<|Source:|\*\*[^*]+\.\*\*)/.test(body);
+const lead = opensWithText ? undefined : entry.data.description;
+---
+
+{section && (
+  <p class="crumbs">
+    {section} <span aria-hidden="true">/</span> <span class="here">{entry.data.title}</span>
+  </p>
+)}
+<h1 id="_top" class="chrome-text">
+  {entry.data.title}
+</h1>
+{lead && <p class="page-lead">{lead}</p>}
+
+<style>
+  .crumbs {
+    margin: 0;
+    font: var(--type-figure);
+    font-size: var(--note-size);
+    color: var(--text-subtle);
+  }
+  .here {
+    color: var(--text);
+  }
+  h1 {
+    width: fit-content;
+    max-width: 100%;
+    font: var(--type-h1-sm);
+    letter-spacing: var(--track-h1);
+    text-wrap: balance;
+    overflow-wrap: break-word;
+  }
+</style>

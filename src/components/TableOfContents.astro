@@ -1,0 +1,15 @@
+---
+import Default from "@astrojs/starlight/components/TableOfContents.astro";
+import EditLink from "./EditLink.astro";
+---
+
+<Default />
+<div class="edit-row">
+  <EditLink />
+</div>
+
+<style>
+  .edit-row {
+    padding-top: var(--gap-18);
+  }
+</style>

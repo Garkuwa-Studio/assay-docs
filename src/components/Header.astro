@@ -1,0 +1,109 @@
+---
+// Figma's docs header: logo, search, the three tracks, GitHub and the board.
+// On the home page the search box is in the hero instead (one per page).
+import Search from "@astrojs/starlight/components/Search.astro";
+import SiteTitle from "@astrojs/starlight/components/SiteTitle.astro";
+import { BOARD, CORE, currentSection, isHome, sections } from "../lib/nav";
+const { entry, sidebar, hasSidebar } = Astro.locals.starlightRoute;
+const here = currentSection(sidebar);
+---
+
+<div class:list={["bar", { reading: hasSidebar }]}>
+  <SiteTitle />
+  {!isHome(entry.id) && (
+    <div class="search">
+      <Search />
+    </div>
+  )}
+  <nav aria-label="Main" class="print:hidden">
+    <ul>
+      {sections.map((s) => (
+        <li>
+          <a href={s.href} aria-current={s.section === here ? "true" : undefined}>
+            {s.section}
+          </a>
+        </li>
+      ))}
+      <li>
+        <a href={CORE}>GitHub</a>
+      </li>
+    </ul>
+    <a class="btn btn--primary btn--bar" href={BOARD}>
+      Open the board
+    </a>
+  </nav>
+</div>
+
+<style>
+  .bar {
+    display: flex;
+    align-items: center;
+    gap: var(--gap-28);
+    height: 100%;
+  }
+  .search {
+    margin-inline-start: auto;
+  }
+  nav,
+  ul {
+    display: flex;
+    align-items: center;
+    gap: var(--space-6);
+  }
+  nav {
+    margin-inline-start: auto;
+    white-space: nowrap;
+  }
+  ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  li a {
+    position: relative;
+    display: block;
+    padding-block: var(--space-2);
+    font-size: var(--button-sm-size);
+    line-height: 1.2;
+    color: var(--text-muted);
+    text-decoration: none;
+  }
+  li a:hover,
+  li a[aria-current] {
+    color: var(--text);
+  }
+  li a[aria-current]::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0;
+    height: 2px;
+    border-radius: var(--radius-bar);
+    background: var(--glow);
+    box-shadow: var(--glow-dot);
+  }
+  .btn--bar {
+    min-height: 0;
+    padding: var(--space-2) var(--space-4);
+    font-size: var(--small-size);
+  }
+  @media (min-width: 50rem) {
+    .search {
+      flex: 0 1 var(--docs-search-width);
+      min-width: 0;
+      margin-inline-start: var(--gap-40);
+    }
+  }
+  /* Beside the side menu there is room for the links only on wide screens;
+     on small ones they are in the menu. */
+  @media (max-width: 71.99rem) {
+    .reading ul {
+      display: none;
+    }
+  }
+  @media (max-width: 49.99rem) {
+    ul,
+    .reading nav {
+      display: none;
+    }
+  }
+</style>

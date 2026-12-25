@@ -1,0 +1,13 @@
+---
+// The docs follow the visitor's system theme, like the board. There is no
+// switch, so a choice saved by the old one is ignored.
+---
+
+<script is:inline>
+  (() => {
+    const light = matchMedia("(prefers-color-scheme: light)");
+    const apply = () => (document.documentElement.dataset.theme = light.matches ? "light" : "dark");
+    apply();
+    light.addEventListener("change", apply);
+  })();
+</script>

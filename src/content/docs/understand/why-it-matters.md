@@ -5,12 +5,13 @@ description: Billions in tokenized real-world assets on Stellar, about two milli
 
 ## The short version
 
-Stellar holds about **$4 billion** in tokenized real-world assets: tokens
+Stellar holds about **$6 billion** in tokenized real-world assets: tokens
 that stand for dollars, government bonds, loans and similar things held
-off-chain. ([Cointelegraph, citing Stellar's Dune dashboard, 29 August 2026](/evidence/stack-status/#6-reserve-verified-stablecoins).)
+off-chain. ([Stellar Development Foundation, 2026 year in review](https://stellar.org/blog/foundation-news/stellar-2026-year-in-review).)
 
-The same source counts roughly **$438 million** in what the dashboard calls
-"reserve-verified" stablecoins issued on Stellar. What "reserve-verified"
+An earlier report counted roughly **$438 million** in what Stellar's Dune
+dashboard calls "reserve-verified" stablecoins issued on Stellar
+([Cointelegraph, 29 August 2026](/evidence/stack-status/#6-reserve-verified-stablecoins)). What "reserve-verified"
 means there isn't published; see [stack status §6](/evidence/stack-status/#6-reserve-verified-stablecoins).
 
 Lending markets on Stellar accept only a small part of that as collateral.

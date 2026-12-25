@@ -16,7 +16,12 @@ export default defineConfig({
       title: "Assay docs",
       description:
         "Open proof of reserves and circuit breakers for real-world assets and stablecoins on Stellar. By Garkuwa Labs.",
-      logo: { src: "./src/assets/mark.svg", alt: "" },
+      logo: {
+        dark: "./src/assets/lockup-on-black.svg",
+        light: "./src/assets/lockup-on-light.svg",
+        alt: "",
+        replacesTitle: true,
+      },
       favicon: "/favicon.svg",
       social: [
         { icon: "github", label: "GitHub", href: "https://github.com/Garkuwa-Studio/assay" },
@@ -29,10 +34,10 @@ export default defineConfig({
       ],
       editLink: { baseUrl: "https://github.com/Garkuwa-Studio/assay-docs/edit/main/" },
       customCss: [
-        "@fontsource-variable/besley/wght.css",
-        "@fontsource-variable/public-sans/wght.css",
-        "@fontsource/ibm-plex-mono/latin-400.css",
-        "@fontsource/ibm-plex-mono/latin-500.css",
+        "@fontsource-variable/fraunces/opsz.css",
+        "@fontsource-variable/inter-tight/wght.css",
+        "@fontsource-variable/jetbrains-mono/wght.css",
+        "./src/styles/tokens.css",
         "./src/styles/assay.css",
       ],
       head: [

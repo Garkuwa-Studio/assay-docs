@@ -8,11 +8,19 @@ automatically when its reserve reports go missing, go stale or show a
 shortfall, with a readable reason. The guard is read-only: it never moves
 funds or touches your contracts.
 
+<div class="testnet-note">
+
+**Testnet only.** The board reads Stellar mainnet; the contracts run on
+Stellar testnet and have not been audited. Testnet guard:
+[`CCVEIPYTY6RRVJZONFZL4WVGN66H5IU77H3HSSQJKH7I7WSDL6DIEKDV`](https://stellar.expert/explorer/testnet/contract/CCVEIPYTY6RRVJZONFZL4WVGN66H5IU77H3HSSQJKH7I7WSDL6DIEKDV)
+
+</div>
+
 ## The call
 
 Declare the guard's types and a client in your Soroban contract:
 
-```rust
+```rust title="contracts/your-pool/src/guard.rs"
 use soroban_sdk::{contractclient, contracttype, Address, Env};
 
 #[contracttype]
@@ -26,7 +34,10 @@ pub struct Policy {
 
 #[contracttype]
 #[derive(Clone, Copy, PartialEq)]
-pub enum Reason { Ok, NoReport, Stale, TooFewAttestors, Undercovered, Disagreement, SupplyMismatch }
+pub enum Reason {
+    Ok, NoReport, Stale, TooFewAttestors,
+    Undercovered, Disagreement, SupplyMismatch,
+}
 
 #[contractclient(name = "GuardClient")]
 pub trait Guard {
@@ -36,12 +47,16 @@ pub trait Guard {
 
 Then, in `borrow()` or `supply_collateral()`, before accepting the asset:
 
-```rust
+<div class="key-code">
+
+```rust title="borrow()"
 let (healthy, reason) = GuardClient::new(&env, &guard_id).is_healthy(&rwa_token, &policy);
 if !healthy {
     // Your choice: revert with your own error, or record the rejection.
 }
 ```
+
+</div>
 
 The types must use the guard's field and variant names exactly: Soroban
 encodes structs by field name and enum variants by name. With an invalid
@@ -52,9 +67,16 @@ generated `try_is_healthy` if you want to handle that yourself. A full working e
 
 ## Choosing a policy
 
-The guard has a standard policy in its code (`Policy::standard()`): 100%
-coverage, reports under 35 days, one attestor, 5 points of disagreement,
-0.5% supply tolerance. Start there and tighten as attestors join.
+The guard has a standard policy in its code (`Policy::standard()`). Start
+there and tighten as attestors join.
+
+<ul class="figures" aria-label="The standard policy">
+  <li><strong>100%</strong> coverage</li>
+  <li><strong>35 d</strong> report age</li>
+  <li><strong>1</strong> attestor</li>
+  <li><strong>5 pts</strong> disagreement</li>
+  <li><strong>0.5%</strong> supply tolerance</li>
+</ul>
 
 The guard **refuses** a policy that could let missing data through. It
 returns error `InvalidPolicy` (1) when:

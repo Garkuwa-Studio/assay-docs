@@ -1,0 +1,11 @@
+---
+// Starlight's columns, with the site footer across the full width below them.
+import Default from "@astrojs/starlight/components/TwoColumnContent.astro";
+import SiteFooter from "./SiteFooter.astro";
+---
+
+<Default>
+  <slot name="right-sidebar" slot="right-sidebar" />
+  <slot />
+</Default>
+<SiteFooter />

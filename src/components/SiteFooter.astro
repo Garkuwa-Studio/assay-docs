@@ -1,0 +1,88 @@
+---
+// Assay's links and disclaimer, on every page (scripts/check-dist.mjs checks).
+import { footerLinks } from "../lib/nav";
+const { hasSidebar } = Astro.locals.starlightRoute;
+---
+
+<footer class:list={["site-footer", { reading: hasSidebar }]}>
+  <div class="row">
+    <div class="about">
+      {!hasSidebar && <span class="wordmark" role="img" aria-label="Assay" />}
+      <p>
+        Assay, by Garkuwa Labs. The board reads Stellar mainnet; Assay's contracts run on Stellar
+        testnet and have not been audited. Figures are as stated by issuers or attestors. Assay is
+        not an audit and not investment advice. Open source under Apache-2.0.
+      </p>
+    </div>
+    <nav aria-label="Footer" class="print:hidden">
+      <ul>
+        {footerLinks.map((l) => (
+          <li>
+            <a href={l.href} rel={l.me ? "me" : undefined}>
+              {l.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    position: relative;
+    padding: var(--gap-40) var(--sl-content-pad-x) var(--space-12);
+    background: var(--wash-footer);
+  }
+  .row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--space-6) var(--space-8);
+    max-width: var(--page-width);
+    margin-inline: auto;
+  }
+  .about {
+    flex: 0 1 var(--docs-footer-width);
+  }
+  .wordmark {
+    display: block;
+    width: 59px;
+    height: 19px;
+    margin-block: var(--space-1) var(--gap-14);
+    background: var(--text);
+    -webkit-mask: url("/brand/wordmark.svg") center / contain no-repeat;
+    mask: url("/brand/wordmark.svg") center / contain no-repeat;
+  }
+  p {
+    margin: 0;
+    font: var(--type-note);
+    color: var(--text-subtle);
+  }
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-6);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  a {
+    font: var(--type-small);
+    color: var(--text-muted);
+    text-decoration: none;
+  }
+  a:hover {
+    color: var(--text);
+    text-decoration: underline;
+  }
+  .reading a {
+    font: var(--type-note);
+  }
+  @media (forced-colors: active) {
+    .wordmark {
+      forced-color-adjust: none;
+      background: CanvasText;
+    }
+  }
+</style>

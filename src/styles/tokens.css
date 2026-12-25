@@ -37,6 +37,7 @@
   --accent-text: #7fb2ff;
   --on-accent: #ffffff;
   --glow: #2f86ff;
+  --accent-bright: #2f86ff;
   --focus: #2f86ff;
 
   /* Gradients. Stops without a palette name are not named in Figma. */
@@ -130,6 +131,14 @@
     rgba(255, 255, 255, 0.08),
     transparent 70%
   );
+  --wash-docs:
+    radial-gradient(300px 180px at 50% 50%, rgba(1, 99, 241, 0.2), transparent 70%),
+    radial-gradient(700px 420px at 50% 50%, rgba(255, 255, 255, 0.11), transparent 70%);
+  --card-wash-top-left: radial-gradient(
+    300px 122px at 0% 0%,
+    rgba(1, 99, 241, 0.18),
+    transparent 70%
+  );
   --card-wash-top-right: radial-gradient(
     420px 202px at 100% 0%,
     rgba(1, 99, 241, 0.16),
@@ -181,6 +190,15 @@
   --numeral-sm-size: 2.5rem;
   --formula-size: clamp(1.375rem, 1.0893rem + 1.2698vw, 1.875rem);
   --fraction-size: clamp(1.125rem, 1.0179rem + 0.4762vw, 1.375rem);
+  /* Docs; not named in Figma. */
+  --docs-title-size: clamp(3.25rem, 2.2679rem + 4.3651vw, 6rem);
+  --h2-sm-size: clamp(1.75rem, 1.3929rem + 1.5873vw, 2.75rem);
+  --way-title-size: clamp(1.625rem, 1.4464rem + 0.7937vw, 2.125rem);
+  --way-numeral-size: 5.5rem;
+  --lead-lg-size: 1.25rem;
+  --pager-title-size: 1.0625rem;
+  --callout-size: 0.90625rem;
+  --figure-sm-size: 1.5rem;
   --fact-label-size: 0.78125rem;
   --fact-mono-size: 0.84375rem;
 
@@ -198,6 +216,16 @@
   --type-formula: 600 var(--formula-size) / 1.2 var(--font-serif);
   --type-fraction: 600 var(--fraction-size) / 1.2 var(--font-serif);
   --type-condition: 400 var(--card-title-size) / 1.7 var(--font-mono);
+  --type-docs-title: 600 var(--docs-title-size) / 1.02 var(--font-serif);
+  --type-h2-sm: 600 var(--h2-sm-size) / 1.08 var(--font-serif);
+  --type-way-title: 600 var(--way-title-size) / 1.2 var(--font-serif);
+  --type-way-numeral: 600 var(--way-numeral-size) / 1 var(--font-serif);
+  --type-lead-lg: 400 var(--lead-lg-size) / 1.55 var(--font-sans);
+  --type-pager-title: 600 var(--pager-title-size) / 1.2 var(--font-sans);
+  --type-tile-title: 600 var(--lead-size) / 1.2 var(--font-sans);
+  --type-callout: 400 var(--callout-size) / 1.6 var(--font-sans);
+  --type-code: 400 var(--fact-mono-size) / 1.7 var(--font-mono);
+  --type-figure-sm: 500 var(--figure-sm-size) / 1.1 var(--font-mono);
   --type-status: 600 var(--card-title-size) / 1.2 var(--font-sans);
   --type-h2: 600 var(--h2-size) / 1.04 var(--font-serif);
   --type-h3: 600 var(--h3-size) / 1.1 var(--font-serif);
@@ -297,6 +325,15 @@
   --contents-width: 240px;
   --reading-width: 780px;
   --formula-note-width: 220px;
+  --docs-bar-height: 74px;
+  --docs-home-bar-height: 64px;
+  --docs-menu-width: 280px;
+  --docs-text-width: 792px;
+  --docs-search-width: 454px;
+  --docs-search-wide: 554px;
+  --docs-tagline-width: 720px;
+  --docs-footer-width: 560px;
+  --way-min-height: 394px;
   --age-bar-height: 10px;
   --age-tick-height: 22px;
   --number-column: 68px;
@@ -316,6 +353,8 @@
   --radius-sm: 10px;
   --radius-md: 14px;
   --radius-card: 16px;
+  --radius-tile: 18px;
+  --radius-panel: 20px;
   --radius-lg: 22px;
   --radius-pill: 999px;
 }
@@ -336,6 +375,7 @@
     --accent-text: #0152c9;
     --on-accent: #ffffff;
     --glow: #2f86ff;
+    --accent-bright: #0163f1;
     --focus: #0163f1;
     /* Component values, light. Not in Figma: built from the light colours. */
     --gradient-census-bar: linear-gradient(90deg, #000000 0%, #6b6b6b 62%, #0163f1 100%);
@@ -370,6 +410,8 @@
     --wash-asset: linear-gradient(transparent, transparent);
     --card-wash-top-right: linear-gradient(transparent, transparent);
     --wash-method: linear-gradient(transparent, transparent);
+    --wash-docs: linear-gradient(transparent, transparent);
+    --card-wash-top-left: linear-gradient(transparent, transparent);
     --wash-footer: linear-gradient(transparent, transparent);
   }
 }
@@ -386,6 +428,7 @@
   --accent-text: #0152c9;
   --on-accent: #ffffff;
   --glow: #2f86ff;
+  --accent-bright: #0163f1;
   --focus: #0163f1;
   /* Component values, light. Not in Figma: built from the light colours. */
   --gradient-census-bar: linear-gradient(90deg, #000000 0%, #6b6b6b 62%, #0163f1 100%);
@@ -420,5 +463,7 @@
   --wash-asset: linear-gradient(transparent, transparent);
   --card-wash-top-right: linear-gradient(transparent, transparent);
   --wash-method: linear-gradient(transparent, transparent);
+  --wash-docs: linear-gradient(transparent, transparent);
+  --card-wash-top-left: linear-gradient(transparent, transparent);
   --wash-footer: linear-gradient(transparent, transparent);
 }

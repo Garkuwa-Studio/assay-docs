@@ -1,0 +1,15 @@
+---
+// Puts every table in Figma's table card. The card scrolls sideways when the
+// table is too wide, so it can take keyboard focus.
+import Default from "@astrojs/starlight/components/MarkdownContent.astro";
+const html = (await Astro.slots.render("default"))
+  .replaceAll(
+    /<table(?=[\s>])/g,
+    '<div class="table-card" role="group" aria-label="Table" tabindex="0"><table',
+  )
+  .replaceAll("</table>", "</table></div>");
+---
+
+<Default>
+  <Fragment set:html={html} />
+</Default>

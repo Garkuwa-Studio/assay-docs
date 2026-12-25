@@ -1,0 +1,378 @@
+---
+// The docs home below the hero, from Figma. Dated figures are passed in by
+// index.mdx, so an update is one line there.
+import { BOARD } from "../lib/nav";
+interface Props {
+  /** Date of the board snapshot the figures come from, e.g. "2026-12-21". */
+  snapshot: string;
+  /** Assets on the board in that snapshot. */
+  assets: number;
+}
+const { snapshot, assets } = Astro.props;
+const date = new Date(`${snapshot}T00:00:00Z`).toLocaleDateString("en-GB", {
+  day: "numeric",
+  month: "long",
+  year: "numeric",
+  timeZone: "UTC",
+});
+---
+
+<div class="home not-content">
+  <section class="ways" aria-labelledby="two-ways-in">
+    <div class="head">
+      <h2 id="two-ways-in">Two ways in</h2>
+      <p>Pick by what you need to do</p>
+    </div>
+    <div class="pair">
+      <div class="way">
+        <div class="top">
+          <span class="n" aria-hidden="true">
+            01
+          </span>
+          <p class="eyebrow">For anyone</p>
+        </div>
+        <h3>Understand</h3>
+        <p>
+          Plain-language pages for anyone: what Assay checks, why it matters, how to read the board,
+          and what Assay does not do.
+        </p>
+        <a href="/understand/what-is-assay/">Start with What is Assay? →</a>
+      </div>
+      <div class="way accent">
+        <div class="top">
+          <span class="n" aria-hidden="true">
+            02
+          </span>
+          <p class="eyebrow">For builders</p>
+        </div>
+        <h3>Build</h3>
+        <p>
+          Precise pages for developers, issuers, attestors and lending protocols: run the demos on
+          testnet, sign a reserve report, and add one <code>is_healthy</code> call.
+        </p>
+        <a href="/build/quickstart/">Start with the quickstart →</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="stand" aria-labelledby="where-things-stand">
+    <div class="copy">
+      <h2 id="where-things-stand">Where things stand</h2>
+      <p>
+        As of <time datetime={snapshot}>{date}</time>. Every testnet run is listed with its
+        transactions, so you can check them yourself.
+      </p>
+      <a class="btn btn--sm" href="/project/testnet/">
+        Testnet runs →
+      </a>
+    </div>
+    <div class="panel">
+      <dl>
+        <div>
+          <dt class="live">The board</dt>
+          <dd>Reads Stellar mainnet data.</dd>
+        </div>
+        <div>
+          <dt class="ring">The contracts</dt>
+          <dd>
+            Run on Stellar testnet only. The testnet page lists every run, with its transactions.
+          </dd>
+        </div>
+        <div>
+          <dt class="none">Audit</dt>
+          <dd>Not audited yet.</dd>
+        </div>
+      </dl>
+      <p>Assay is not an audit and not investment advice.</p>
+    </div>
+  </section>
+
+  <ul class="tiles">
+    <li>
+      <p class="eyebrow">Board · mainnet</p>
+      <h3>The board</h3>
+      <p>
+        <span class="fig">{assets}</span> assets checked in the <span class="date">{snapshot}</span>{" "}
+        snapshot.
+      </p>
+      <a href={BOARD}>Open the board →</a>
+    </li>
+    <li>
+      <p class="eyebrow">Testnet</p>
+      <h3>Circuit breaker on testnet</h3>
+      <p>A borrow rejected on chain: undercovered, then stale.</p>
+      <a href="/build/circuit-breaker-demo/">See the run →</a>
+    </li>
+    <li>
+      <p class="eyebrow">Draft standard</p>
+      <h3>Signed reserve reports</h3>
+      <p>A draft standard and the tools to sign and verify.</p>
+      <a href="/build/issuers/">For issuers and attestors →</a>
+    </li>
+    <li>
+      <p class="eyebrow">Integrate</p>
+      <h3>For lending protocols</h3>
+      <p>Ask the guard before you accept an asset.</p>
+      <a href="/build/protocols/">Add the call →</a>
+    </li>
+  </ul>
+</div>
+
+<style>
+  .home :is(h2, h3, p, dl, dd, ul) {
+    margin: 0;
+  }
+  a {
+    text-decoration: none;
+  }
+  h2 {
+    color: var(--text);
+    font: var(--type-h2-sm);
+    letter-spacing: var(--track-card-title);
+  }
+
+  /* Two ways in. The Build card is the one solid blue block. */
+  .ways {
+    padding-block: var(--gap-80) var(--gap-40);
+  }
+  .head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-2) var(--space-6);
+    margin-bottom: var(--gap-28);
+  }
+  .head p {
+    font: var(--type-fact-label);
+    color: var(--text-subtle);
+  }
+  .pair {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+    gap: var(--space-4);
+  }
+  .way {
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    gap: var(--space-3);
+    min-height: var(--way-min-height);
+    padding: clamp(var(--space-6), 2.5vw, var(--gap-36));
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    background: var(--card-fill);
+    box-shadow: var(--card-edge);
+    color: var(--text-muted);
+  }
+  .top {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    margin-bottom: auto;
+    padding-bottom: var(--gap-28);
+  }
+  .top p {
+    padding-top: var(--gap-10);
+  }
+  .n {
+    font: var(--type-way-numeral);
+    letter-spacing: var(--track-step-numeral);
+    color: transparent;
+    -webkit-text-stroke: var(--numeral-stroke) var(--numeral);
+  }
+  .way h3 {
+    font: var(--type-way-title);
+    letter-spacing: var(--track-h3);
+    color: var(--text);
+  }
+  .way > p {
+    max-width: 470px;
+    font: var(--type-body);
+  }
+  .way a {
+    font: 600 var(--button-sm-size) / 1.2 var(--font-sans);
+    color: var(--text);
+  }
+  .way a:hover {
+    text-decoration: underline;
+  }
+  code {
+    font-family: var(--font-mono);
+    font-size: 0.875em;
+  }
+  .accent {
+    border-color: var(--accent-line);
+    background: var(--gradient-blue-card) border-box;
+    box-shadow: var(--glow-card);
+    color: var(--text-on-accent-muted);
+  }
+  .accent :is(h3, a, code) {
+    color: var(--on-accent);
+  }
+  .accent .n {
+    -webkit-text-stroke-color: var(--numeral-on-accent);
+  }
+  .accent .eyebrow {
+    color: var(--on-accent);
+  }
+
+  /* Where things stand */
+  .stand {
+    display: grid;
+    gap: var(--gap-40) var(--gap-56);
+    align-items: start;
+    padding-block: var(--gap-56) var(--gap-40);
+  }
+  @media (min-width: 60rem) {
+    .stand {
+      grid-template-columns: minmax(0, 4fr) minmax(0, 5fr);
+    }
+  }
+  .copy {
+    display: grid;
+    justify-items: start;
+    gap: var(--space-4);
+  }
+  .copy p {
+    font: var(--type-body);
+    line-height: 1.65;
+    color: var(--text-muted);
+  }
+  time {
+    font-family: var(--font-mono);
+    color: var(--text);
+  }
+  .copy .btn {
+    margin-top: var(--gap-6);
+  }
+  .panel {
+    padding: var(--gap-10) var(--gap-28) var(--space-4);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-panel);
+    background: var(--card-fill);
+    box-shadow: var(--card-edge);
+  }
+  dl div {
+    display: grid;
+    align-items: center;
+    gap: var(--space-1) 0;
+    padding-block: var(--space-4);
+    border-bottom: 1px solid var(--surface-raised);
+  }
+  @media (min-width: 40rem) {
+    dl div {
+      grid-template-columns: 194px minmax(0, 1fr);
+    }
+  }
+  dt {
+    display: flex;
+    align-items: center;
+    font: 500 var(--button-sm-size) / 1.2 var(--font-sans);
+    color: var(--text);
+  }
+  /* The shape is decoration; the words beside it say the same. */
+  dt::before {
+    content: "";
+    flex: none;
+    width: var(--gap-10);
+    height: var(--gap-10);
+    margin-inline-end: var(--gap-14);
+    border: 1px solid var(--text-subtle);
+  }
+  .live::before {
+    width: var(--gap-6);
+    height: var(--gap-6);
+    margin-inline-end: var(--gap-18);
+    border: 0;
+    border-radius: 50%;
+    background: var(--glow);
+    box-shadow: var(--glow-dot);
+  }
+  .ring::before {
+    border-color: var(--text-soft);
+    border-radius: 50%;
+  }
+  .none::before {
+    border-style: dashed;
+  }
+  dd {
+    font: var(--type-callout);
+    line-height: 1.25;
+    color: var(--text-muted);
+  }
+  .panel > p {
+    padding-top: var(--gap-14);
+    font: var(--type-eyebrow);
+    color: var(--text-subtle);
+  }
+
+  /* Four starting points */
+  .tiles {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--gap-14);
+    padding: var(--space-6) 0 var(--space-24);
+    list-style: none;
+  }
+  @media (min-width: 40rem) {
+    .tiles {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (min-width: 72rem) {
+    .tiles {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+  .tiles li {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    padding: var(--space-6) var(--space-6) var(--gap-22);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-tile);
+    background: var(--card-fill);
+    box-shadow: var(--card-edge);
+  }
+  .tiles li:hover {
+    border-color: var(--line-strong);
+  }
+  .tiles .eyebrow {
+    margin-bottom: var(--gap-10);
+  }
+  .tiles h3 {
+    font: var(--type-tile-title);
+    color: var(--text);
+  }
+  .tiles p:not(.eyebrow) {
+    font: var(--type-callout);
+    line-height: 1.55;
+    color: var(--text-muted);
+  }
+  .date {
+    white-space: nowrap;
+  }
+  .fig {
+    font-family: var(--font-mono);
+    color: var(--text);
+  }
+  .tiles a {
+    margin-top: auto;
+    padding-top: var(--space-3);
+    font: var(--type-fact-label);
+    color: var(--accent-text);
+  }
+  /* The whole card opens the link. */
+  .tiles a::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+  }
+  .ways .eyebrow,
+  .tiles .eyebrow {
+    font: var(--type-fact-name);
+  }
+</style>

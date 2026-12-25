@@ -7,7 +7,9 @@
   --sl-font: var(--font-sans);
   --sl-font-mono: var(--font-mono);
   --sl-line-height: 1.6;
-  --sl-content-width: 46rem;
+  --sl-content-width: var(--docs-text-width);
+  --sl-sidebar-width: var(--docs-menu-width);
+  --sl-content-gap-y: var(--gap-14);
 
   /* Starlight's greys run from text to background in both themes. */
   --sl-color-white: var(--text);
@@ -23,9 +25,9 @@
 
   --sl-color-text-accent: var(--accent-text);
   --sl-color-text-invert: var(--bg);
-  --sl-color-bg-nav: var(--bg);
+  --sl-color-bg-nav: color-mix(in srgb, var(--bg) 86%, transparent);
   --sl-color-bg-sidebar: var(--bg);
-  --sl-color-bg-inline-code: var(--surface-raised);
+  --sl-color-bg-inline-code: transparent;
   --sl-color-bg-accent: var(--accent-text);
   --sl-color-hairline-light: var(--line);
   --sl-color-hairline: var(--line);
@@ -51,27 +53,572 @@
   --sl-color-red-high: var(--text);
 }
 
-/* Headings: Figma's h2 to title styles, one step down for a reading page. */
-.sl-markdown-content :is(h1, h2, h3, h4),
-h1#_top,
-.hero h1 {
-  font-family: var(--font-serif);
+/* Page frame: header, side menu, text, "On this page". */
+@media (min-width: 50rem) {
+  :root {
+    --sl-nav-height: var(--docs-bar-height);
+    --sl-nav-pad-x: var(--space-8);
+    --sl-nav-pad-y: 0px;
+  }
+}
+.page > .header {
+  -webkit-backdrop-filter: blur(28px);
+  backdrop-filter: blur(28px);
+}
+html:not([data-has-sidebar]) .page {
+  --sl-content-width: var(--page-width);
+}
+@media (min-width: 50rem) {
+  html[data-has-hero]:not([data-has-sidebar]) {
+    --sl-nav-height: var(--docs-home-bar-height);
+  }
+}
+.main-frame:has(.home-hero) {
+  background-image: var(--wash-docs);
+  background-position: 0 var(--sl-nav-height);
+  background-size: 100% 594px;
+  background-repeat: no-repeat;
+}
+.content-panel {
+  padding-block: 0;
+}
+.content-panel:first-child:not(:last-child) {
+  padding-top: var(--space-12);
+}
+.content-panel:last-child {
+  padding-bottom: var(--gap-72);
+}
+html:not([data-has-sidebar]) .content-panel:last-child {
+  padding-bottom: 0;
+}
+.content-panel + .content-panel {
+  border-top: 0;
+}
+.content-panel .crumbs + h1 {
+  margin-top: var(--gap-28);
+}
+.content-panel h1 + .page-lead {
+  margin-top: var(--gap-22);
+}
+@media (min-width: 72rem) {
+  :root {
+    --sl-content-pad-x: var(--space-16);
+  }
+  [data-has-sidebar][data-has-toc] .main-pane {
+    --sl-content-margin-inline: auto;
+    flex: 1;
+    width: auto;
+    min-width: 0;
+  }
+  [data-has-sidebar]:not([data-has-toc]) .page {
+    --sl-content-margin-inline: 0 auto;
+  }
+  .right-sidebar-container {
+    flex: 0 0 var(--contents-width);
+    width: auto;
+  }
+  .right-sidebar {
+    position: sticky;
+    top: var(--sl-nav-height);
+    height: auto;
+    max-height: calc(100vh - var(--sl-nav-height));
+    padding-top: 0;
+    border: 0;
+  }
+  .right-sidebar-panel {
+    padding: var(--gap-56) var(--space-6) var(--space-6) 0;
+  }
+  .right-sidebar-panel .sl-container {
+    width: auto;
+    max-width: none;
+  }
+}
+
+/* Small mono labels: side menu groups, "On this page", card labels. */
+.eyebrow,
+.sidebar-content .group-label .large,
+.right-sidebar-panel h2 {
+  font: var(--type-eyebrow);
+  letter-spacing: var(--track-eyebrow);
+  text-transform: uppercase;
+  color: var(--text-subtle);
+}
+.sidebar-content .group-label .large {
+  font: var(--type-fact-name);
+}
+
+/* Side menu */
+.sidebar-content {
+  padding: var(--gap-20) var(--space-4) 0 var(--gap-20);
+}
+.sidebar-content .top-level > li + li {
+  margin-top: 0;
+}
+.sidebar-content summary {
+  padding: var(--gap-22) var(--space-3) var(--gap-6);
+}
+.sidebar-content ul ul li {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.sidebar-content li a {
+  padding: var(--gap-6) var(--space-3);
+  border-radius: var(--radius-sm);
+  font: var(--type-small);
+  line-height: 1.2;
+  color: var(--text-muted);
+}
+.sidebar-content li a:hover {
+  color: var(--text);
+}
+.sidebar-content li a[aria-current="page"] {
+  background: var(--surface-raised);
+  color: var(--text);
+  font-weight: 400;
+}
+/* Groups fold. The arrow shows on closed ones, and when you reach for it. */
+.sidebar-content .caret {
+  color: var(--text-subtle);
+}
+.sidebar-content details[open] > summary:not(:hover, :focus-visible) .caret {
+  opacity: 0;
+}
+@media (max-width: 49.99rem) {
+  .sidebar-content li a {
+    padding-block: var(--gap-10);
+  }
+}
+
+/* On this page */
+.right-sidebar-panel li a {
+  --pad-inline: var(--space-3);
+  padding-block: 7px;
+  border-radius: var(--radius-sm);
+  font: var(--type-small);
+  line-height: 1.2;
+  color: var(--text-subtle);
+}
+.right-sidebar-panel li a[aria-current="true"] {
+  background: var(--surface-raised);
+  color: var(--text);
+}
+.right-sidebar-panel h2 {
+  margin: 0 0 var(--gap-10);
+  padding-inline: var(--space-3);
+}
+
+/* Search box */
+site-search button[data-open-modal] > kbd,
+site-search button[data-open-modal] kbd {
+  font-family: var(--font-mono);
+}
+site-search button[data-open-modal] > svg {
+  flex: none;
+  width: 15px;
+  height: 15px;
+  background: currentColor;
+  -webkit-mask: url("/brand/icon-search.svg") center / contain no-repeat;
+  mask: url("/brand/icon-search.svg") center / contain no-repeat;
+}
+site-search button[data-open-modal] > svg > * {
+  display: none;
+}
+@media (max-width: 49.99rem) {
+  .home-hero site-search button[data-open-modal] {
+    justify-content: center;
+    width: 100%;
+    height: var(--button-sm-height);
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-pill);
+    background: var(--surface);
+  }
+  .home-hero site-search button[data-open-modal] > span {
+    display: block;
+    font: var(--type-small);
+    color: var(--text-subtle);
+  }
+}
+@media (min-width: 50rem) {
+  site-search button[data-open-modal] {
+    gap: var(--gap-10);
+    max-width: none;
+    height: var(--button-sm-height);
+    padding-inline: var(--space-4);
+    border-color: var(--line-strong);
+    border-radius: var(--radius-pill);
+    background: var(--surface);
+    font: var(--type-small);
+    color: var(--text-subtle);
+  }
+  site-search button[data-open-modal] > kbd {
+    gap: 0;
+    padding: 2px 7px;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-xs);
+    background: none;
+    font-size: var(--column-size);
+  }
+}
+
+/* Buttons and icons, as in assay-board. */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--gap-10);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-pill);
+  font: 500 var(--button-sm-size) / 1.2 var(--font-sans);
+  text-decoration: none;
+  color: var(--text);
+  background: var(--surface);
+}
+.btn:hover {
+  background-color: var(--surface-raised);
+}
+.btn--primary,
+.btn--primary:hover {
+  border-color: transparent;
+  background: var(--button-primary-fill) border-box;
+  color: var(--button-primary-text);
+  box-shadow: var(--button-primary-shadow);
   font-weight: 600;
 }
-h1#_top,
-.hero h1 {
-  font: var(--type-h2);
-  letter-spacing: var(--track-h2);
+.btn--sm {
+  min-height: var(--button-sm-height);
+  padding: var(--space-2) var(--gap-20);
 }
+.btn--quiet {
+  border-color: transparent;
+  background: none;
+  color: var(--text-muted);
+}
+.icon-external {
+  flex: none;
+  display: inline-block;
+  width: 11px;
+  height: 11px;
+  background: currentColor;
+  -webkit-mask: url("/brand/icon-external.svg") center / contain no-repeat;
+  mask: url("/brand/icon-external.svg") center / contain no-repeat;
+}
+.chrome-text {
+  background: var(--headline-fill);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  /* Room for descenders inside the clipped box. */
+  padding-bottom: 0.12em;
+}
+@media (forced-colors: active) {
+  .chrome-text {
+    color: CanvasText;
+    background: none;
+  }
+  .icon-external {
+    forced-color-adjust: none;
+    background: CanvasText;
+  }
+}
+
+/* Article text */
+.sl-markdown-content {
+  font: var(--type-prose);
+  color: var(--text-muted);
+}
+.page-lead,
+main:not(:has(.page-lead)) .sl-markdown-content > p:first-child {
+  margin: var(--gap-22) 0 0;
+  font: var(--type-lead);
+  line-height: 1.6;
+  color: var(--text-soft);
+  text-wrap: pretty;
+}
+.sl-markdown-content strong:not(:where(.not-content *)) {
+  font-weight: 500;
+  color: var(--text);
+}
+.sl-markdown-content code:not(:where(.not-content *)) {
+  margin: 0;
+  padding: 0;
+  font-size: 0.86em;
+  color: var(--text);
+}
+.sl-markdown-content a:not(:where(.not-content *)) code {
+  color: inherit;
+}
+.sl-markdown-content > :is(p, ul, ol) + :is(ul, ol) {
+  margin-top: var(--gap-14);
+}
+.sl-markdown-content > :is(.table-card, .key-code, .figures, .testnet-note, blockquote, aside) {
+  margin-top: var(--gap-18);
+}
+.sl-markdown-content > :is(.expressive-code, .table-card, .key-code, .figures) + :is(p, ul, ol) {
+  margin-top: var(--gap-26);
+}
+.sl-markdown-content > .expressive-code {
+  margin-top: var(--gap-18);
+}
+.sl-markdown-content blockquote:not(:where(.not-content *)) {
+  border-inline-start-color: var(--line-strong);
+}
+
+/* Pages whose introduction is the description: space before the text. */
+main:has(.page-lead) .sl-markdown-content > :is(p, ul, ol, .table-card):first-child {
+  margin-top: var(--gap-28);
+}
+/* 404: Starlight's hero, in the brand's headline style. */
+.hero h1 {
+  font: var(--type-h1-sm);
+  letter-spacing: var(--track-h1);
+}
+
+/* Headings */
 .sl-markdown-content h2:not(:where(.not-content *)) {
   font: var(--type-h4);
-  letter-spacing: var(--track-h4);
+  letter-spacing: var(--track-card-title);
 }
 .sl-markdown-content h3:not(:where(.not-content *)) {
   font: var(--type-title);
 }
 .sl-markdown-content h4:not(:where(.not-content *)) {
   font: 600 var(--body-size) / 1.6 var(--font-sans);
+}
+.sl-markdown-content > .sl-heading-wrapper:not(:first-child) {
+  margin-top: var(--gap-30);
+}
+.sl-markdown-content > .sl-heading-wrapper.level-h2:not(:first-child) {
+  margin-top: calc(var(--gap-28) + var(--gap-14));
+}
+.sl-markdown-content > .sl-heading-wrapper:first-child {
+  margin-top: var(--gap-40);
+}
+
+/* Callouts: all neutral, the title carries the meaning. */
+.starlight-aside,
+.testnet-note {
+  position: relative;
+  padding: var(--space-4) var(--gap-20) var(--space-4) calc(var(--gap-20) + var(--space-6));
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  font: var(--type-callout);
+  color: var(--text-soft);
+}
+.sl-markdown-content > :is(.starlight-aside, .testnet-note):not(:first-child) {
+  margin-top: var(--gap-28);
+}
+.sl-markdown-content > :is(.starlight-aside, .testnet-note):first-child {
+  margin-top: var(--gap-28);
+}
+.starlight-aside::before,
+.testnet-note::before {
+  content: "";
+  position: absolute;
+  top: calc(var(--space-4) + 0.55em);
+  left: var(--gap-20);
+  width: var(--gap-6);
+  height: var(--gap-6);
+  border-radius: 50%;
+  background: var(--text-subtle);
+}
+.starlight-aside .starlight-aside__title {
+  font: var(--type-callout);
+  font-weight: 600;
+  color: var(--text);
+}
+.starlight-aside .starlight-aside__icon {
+  display: none;
+}
+.starlight-aside .starlight-aside__title + .starlight-aside__content {
+  margin-top: var(--space-1);
+}
+.sl-markdown-content .starlight-aside code:not(:where(.not-content *)) {
+  background: none;
+}
+/* The one blue note (Figma): where the contracts run. It isn't a status. */
+.testnet-note {
+  border-color: var(--accent-line-soft);
+  background: var(--card-wash-top-left), var(--surface);
+}
+.testnet-note::before {
+  background: var(--glow);
+  box-shadow: var(--glow-dot);
+}
+.testnet-note strong:not(:where(.not-content *)) {
+  font-weight: 600;
+}
+.sl-markdown-content .testnet-note a:not(:where(.not-content *)) {
+  color: var(--accent-text);
+  text-decoration-color: var(--accent-line-soft);
+  overflow-wrap: anywhere;
+}
+
+/* Tables sit in a card (MarkdownContent.astro) and scroll inside it. */
+.table-card {
+  overflow-x: auto;
+  padding: var(--space-1) var(--space-2);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  background: var(--card-fill);
+  box-shadow: var(--card-edge);
+}
+.sl-markdown-content .table-card table {
+  display: table;
+  width: 100%;
+  margin: 0;
+  border-collapse: collapse;
+  font: var(--type-small);
+  line-height: 1.6;
+}
+.sl-markdown-content .table-card :is(th, td),
+.sl-markdown-content .table-card :is(th, td):is(:first-child, :last-child) {
+  padding: var(--gap-14) var(--space-4);
+  border-color: var(--surface-raised);
+  color: var(--text-soft);
+}
+.sl-markdown-content .table-card td:first-child:nth-child(n) {
+  color: var(--text);
+}
+.sl-markdown-content .table-card td:first-child > code:only-child {
+  font-size: var(--note-size);
+}
+.sl-markdown-content .table-card thead th:nth-child(n) {
+  border-color: var(--line);
+  font: var(--type-column);
+  letter-spacing: var(--track-column);
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--text-subtle);
+}
+.sl-markdown-content .table-card tbody tr:last-child > * {
+  border-bottom: 0;
+}
+
+/* Figures in a row, e.g. the standard policy. */
+.sl-markdown-content ul.figures {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(8.75rem, 1fr));
+  gap: var(--gap-10);
+  padding: 0;
+  list-style: none;
+}
+.sl-markdown-content .figures li {
+  margin: 0;
+  padding: var(--space-4);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  box-shadow: var(--card-edge);
+  font: var(--type-note);
+  font-size: var(--fact-label-size);
+  line-height: 1.2;
+}
+.sl-markdown-content .figures strong {
+  display: block;
+  width: fit-content;
+  margin-bottom: var(--gap-6);
+  background: var(--headline-fill);
+  -webkit-background-clip: text;
+  background-clip: text;
+  font: var(--type-figure-sm);
+  color: transparent;
+}
+@media (forced-colors: active) {
+  .sl-markdown-content .figures strong {
+    color: CanvasText;
+  }
+}
+
+/* Code: the file name and Copy sit above the block. */
+.expressive-code .frame {
+  position: relative;
+  box-shadow: none;
+}
+.expressive-code .frame .header {
+  display: none;
+}
+.expressive-code .frame:is(.has-title, .is-terminal) .header {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  min-height: var(--space-6);
+  margin-bottom: var(--gap-10);
+  padding: 0 calc(var(--space-16) + var(--space-4)) 0 var(--space-1);
+  border: 0;
+  background: none;
+}
+.expressive-code .frame .header :is(.title, .sr-only) {
+  position: static;
+  width: auto;
+  height: auto;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  clip-path: none;
+  clip: auto;
+  font: var(--type-eyebrow);
+  color: var(--text-subtle);
+  overflow-wrap: anywhere;
+}
+.expressive-code .frame .header :is(.title, .header)::before,
+.expressive-code .frame .header .title:empty,
+.expressive-code .frame .header .title::after,
+.expressive-code .frame .header::before,
+.expressive-code .frame .header::after {
+  display: none;
+}
+.expressive-code .frame pre {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  background: var(--card-fill);
+  box-shadow: var(--card-edge);
+}
+.expressive-code .frame pre > code {
+  padding: var(--gap-22) 0;
+  font: var(--type-code);
+}
+.expressive-code .frame pre .ec-line .code {
+  padding-inline: var(--space-6);
+}
+.key-code .expressive-code .frame pre {
+  border-color: var(--accent-line-soft);
+  box-shadow: var(--glow-card-soft), var(--card-edge);
+}
+.expressive-code .frame .copy {
+  inset-block-start: 0;
+  inset-inline-end: var(--space-1);
+}
+.expressive-code .frame:not(.has-title, .is-terminal) .copy {
+  inset-block-start: var(--gap-10);
+  inset-inline-end: var(--gap-10);
+}
+.expressive-code .frame .copy button {
+  width: auto;
+  height: var(--space-6);
+  padding: 0 var(--gap-10);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-pill);
+  background: var(--bg);
+  opacity: 1;
+  font: var(--type-eyebrow);
+  color: var(--text-muted);
+}
+.expressive-code .frame .copy button:hover {
+  color: var(--text);
+}
+.expressive-code .frame .copy button::before {
+  content: "Copy";
+  position: static;
+  border: 0;
+  background: none;
+  opacity: 1;
+}
+.expressive-code .frame .copy button :is(div, &::after),
+.expressive-code .frame .copy button::after {
+  display: none;
 }
 
 /* Links in text: text colour, underlined; blue on hover. */
@@ -88,6 +635,9 @@ h1#_top,
 }
 
 /* The header shows the Figma lockup (src/assets/), then "Docs" beside it. */
+.site-title {
+  gap: var(--gap-14);
+}
 .site-title img {
   height: 32px;
 }
@@ -97,13 +647,6 @@ h1#_top,
   font: var(--type-eyebrow);
   letter-spacing: var(--track-eyebrow);
   text-transform: uppercase;
-  color: var(--text-subtle);
-}
-
-.social-icons a {
-  color: var(--text-muted);
-}
-.social-icons a:hover {
   color: var(--accent-text);
 }
 
@@ -152,4 +695,12 @@ h1#_top,
     transition: none !important;
     animation: none !important;
   }
+}
+
+/* Testnet runs: each run is its own section (TestnetRuns.astro). */
+.sl-markdown-content .run {
+  margin-top: var(--gap-56);
+}
+.sl-markdown-content .run .table-card {
+  margin-block: var(--gap-18) var(--gap-26);
 }

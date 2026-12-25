@@ -1,0 +1,26 @@
+---
+const { editUrl } = Astro.locals.starlightRoute;
+---
+
+{editUrl && (
+  <a href={editUrl} class="edit print:hidden">
+    Edit page
+    <span class="icon-external" aria-hidden="true" />
+  </a>
+)}
+
+<style>
+  .edit {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--gap-10);
+    padding: var(--gap-6) var(--space-3);
+    border-radius: var(--radius-sm);
+    font: var(--type-note);
+    color: var(--text-muted);
+    text-decoration: none;
+  }
+  .edit:hover {
+    color: var(--text);
+  }
+</style>

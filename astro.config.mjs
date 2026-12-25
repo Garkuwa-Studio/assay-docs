@@ -1,12 +1,22 @@
 // @ts-check
+import { createHash } from "node:crypto";
+import { readFileSync } from "node:fs";
 import { defineConfig } from "astro/config";
 import starlight from "@astrojs/starlight";
 import starlightLinksValidator from "starlight-links-validator";
+import { codeTheme } from "./scripts/lib/code-theme.mjs";
 
 // SITE_URL overrides the production origin (canonical and share URLs), e.g.
 // for a preview deploy. Defaults to the live domain so a build without the
 // variable never ships localhost URLs.
 const site = process.env.SITE_URL || "https://docs.assay.wtf";
+
+// Browsers keep favicons for a long time. The version changes with the file, so
+// a new icon shows up straight away.
+const iconVersion = createHash("sha256")
+  .update(readFileSync("public/favicon.svg"))
+  .digest("hex")
+  .slice(0, 8);
 
 export default defineConfig({
   site,
@@ -22,16 +32,7 @@ export default defineConfig({
         alt: "",
         replacesTitle: true,
       },
-      favicon: "/favicon.svg",
-      social: [
-        { icon: "github", label: "GitHub", href: "https://github.com/Garkuwa-Studio/assay" },
-        { icon: "x.com", label: "X", href: "https://x.com/assaydotwtf" },
-        {
-          icon: "linkedin",
-          label: "LinkedIn",
-          href: "https://www.linkedin.com/company/assaydotwtf/",
-        },
-      ],
+      favicon: `/favicon.svg?v=${iconVersion}`,
       editLink: { baseUrl: "https://github.com/Garkuwa-Studio/assay-docs/edit/main/" },
       customCss: [
         "@fontsource-variable/fraunces/opsz.css",
@@ -48,6 +49,19 @@ export default defineConfig({
       components: {
         Footer: "./src/components/Footer.astro",
         Head: "./src/components/Head.astro",
+        Header: "./src/components/Header.astro",
+        Hero: "./src/components/Hero.astro",
+        MarkdownContent: "./src/components/MarkdownContent.astro",
+        MobileMenuFooter: "./src/components/MobileMenuFooter.astro",
+        PageTitle: "./src/components/PageTitle.astro",
+        Pagination: "./src/components/Pagination.astro",
+        TableOfContents: "./src/components/TableOfContents.astro",
+        ThemeProvider: "./src/components/ThemeProvider.astro",
+        TwoColumnContent: "./src/components/TwoColumnContent.astro",
+      },
+      expressiveCode: {
+        themes: [codeTheme("dark"), codeTheme("light")],
+        useStarlightUiThemeColors: false,
       },
       credits: false,
       lastUpdated: false,
@@ -79,13 +93,13 @@ export default defineConfig({
             "build/issuers",
             "build/protocols",
             "build/verify-a-report",
-            "build/status-rules",
-            "build/evidence-checks",
           ],
         },
         {
           label: "Reference",
           items: [
+            "build/status-rules",
+            "build/evidence-checks",
             "reference/contracts",
             "reference/registry",
             "reference/guard",
